@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build a simple student CV: fill in the form, add your ID photo, preview it live and print or export to PDF.">
+    <link rel="icon" href="./assets/img/avt.jpg" type="image/x-icon"/>
+    <title>CV Builder | Campus Work</title>
+    <link rel="stylesheet" href="./assets/css/grid.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
+    <link rel="stylesheet" href="./assets/fonts/themify-icons.css">
+</head>
+<body>
+    <div id="main">
+        <!-- Begin: Nav (giống index.html, chỉ đổi link để quay về trang chủ) -->
+        <div id="header">
+            <ul id="nav">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./index.html#about">SDG 8</a></li>
+                <li><a href="./index.html#opportunities">Jobs</a></li>
+                <li><a href="./index.html#contact">Contact</a></li>
+                <li>
+                    <a href="#">
+                        More
+                        <i class="nav-arrow-down ti-angle-down"></i>
+                    </a>
+                    <ul class="subnav">
+                        <li><a href="./quiz.html">Find My Role</a></li>
+                        <li><a href="./cv.html">CV Builder</a></li>
+                        <li><a href="./post-job.html">Post a Job</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="search-btn" role="button" tabindex="0" aria-label="Search jobs" aria-expanded="false">
+                <i class="search-icon ti-search hide-on-mobile"></i>
+            </div>
+            <div id="mobile-menu" class="mobile-menu-btn">
+                <i class="menu-icon ti-menu"></i>
+            </div>
+        </div>
+        <!-- Begin: Search bar -->
+        <div id="search-bar" class="search-bar" hidden>
+            <form id="search-form" role="search">
+                <input type="search" id="search-input" placeholder="Search jobs, e.g. cafe, tutoring, remote" aria-label="Search jobs" autocomplete="off">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <!-- End: Search bar -->
+        <!-- End: Nav -->
+
+        <div id="content">
+            <div class="cv-section">
+                <div class="content-section">
+                    <h2 class="content-section__heading">CV BUILDER</h2>
+                    <p class="content-section__sub">Fill in the form and watch your CV take shape, then print it or save it as a PDF</p>
+
+                    <div class="row cv-layout">
+                        <!-- ===== Form ===== -->
+                        <div class="col l-6 m-6 c-12 cv-form-col">
+                            <form id="cv-form" class="cv-form" novalidate>
+                                <h3>About you</h3>
+
+                                <label for="cv-photo">ID photo</label>
+                                <input id="cv-photo" type="file" accept="image/png,image/jpeg,image/webp">
+                                <p class="cv-field-note">JPG, PNG or WebP, up to 5 MB. A 3:4 portrait works best.</p>
+                                <button type="button" class="cv-btn cv-btn--ghost cv-btn--small" id="cv-photo-remove" hidden>Remove photo</button>
+
+                                <label for="cv-name">Full name</label>
+                                <input id="cv-name" type="text" autocomplete="name" placeholder="e.g. Nguyen Van An">
+
+                                <label for="cv-role">Role you are looking for</label>
+                                <input id="cv-role" type="text" placeholder="e.g. Part-time tutor">
+
+                                <div class="row">
+                                    <div class="col l-6 m-12 c-12">
+                                        <label for="cv-email">Email</label>
+                                        <input id="cv-email" type="email" autocomplete="email" placeholder="you@school.edu">
+                                    </div>
+                                    <div class="col l-6 m-12 c-12">
+                                        <label for="cv-phone">Phone</label>
+                                        <input id="cv-phone" type="tel" autocomplete="tel" placeholder="+886 900 000 000">
+                                    </div>
+                                </div>
+
+                                <label for="cv-city">City</label>
+                                <input id="cv-city" type="text" placeholder="e.g. Taoyuan, TW">
+
+                                <label for="cv-summary">Short summary</label>
+                                <textarea id="cv-summary" rows="3" placeholder="2-3 sentences about you and what you can offer"></textarea>
+
+                                <h3>Education</h3>
+                                <label for="cv-school">School</label>
+                                <input id="cv-school" type="text" placeholder="e.g. Yuan Ze University">
+
+                                <div class="row">
+                                    <div class="col l-6 m-12 c-12">
+                                        <label for="cv-major">Major</label>
+                                        <input id="cv-major" type="text" placeholder="e.g. Computer Science">
+                                    </div>
+                                    <div class="col l-6 m-12 c-12">
+                                        <label for="cv-eduyears">Years</label>
+                                        <input id="cv-eduyears" type="text" placeholder="e.g. 2024 - 2028">
+                                    </div>
+                                </div>
+
+                                <h3>Experience (optional)</h3>
+                                <label for="cv-jobtitle">Job title</label>
+                                <input id="cv-jobtitle" type="text" placeholder="e.g. Cafe crew">
+
+                                <div class="row">
+                                    <div class="col l-6 m-12 c-12">
+                                        <label for="cv-company">Where</label>
+                                        <input id="cv-company" type="text" placeholder="e.g. Campus Cafe">
+                                    </div>
+                                    <div class="col l-6 m-12 c-12">
+                                        <label for="cv-period">When</label>
+                                        <input id="cv-period" type="text" placeholder="e.g. Jun 2025 - Aug 2025">
+                                    </div>
+                                </div>
+
+                                <label for="cv-jobdesc">What you did (one point per line)</label>
+                                <textarea id="cv-jobdesc" rows="4" placeholder="Served 80+ customers per shift&#10;Handled cash and closing checks"></textarea>
+
+                                <h3>Skills & languages</h3>
+                                <label for="cv-skills">Skills (separate with commas)</label>
+                                <input id="cv-skills" type="text" placeholder="e.g. Teamwork, Time management, Excel">
+
+                                <label for="cv-languages">Languages (separate with commas)</label>
+                                <input id="cv-languages" type="text" placeholder="e.g. Vietnamese (native), English (B2)">
+
+                                <div class="cv-actions">
+                                    <button type="button" class="cv-btn cv-btn--ghost" id="cv-clear">Clear all</button>
+                                </div>
+                                <p id="cv-status" class="cv-status" role="status" aria-live="polite"></p>
+                                <p class="cv-note">Nothing is uploaded: your CV and photo stay in this browser. Reloading the page clears them, so save a PDF when you finish.</p>
+                            </form>
+                        </div>
+
+                        <!-- ===== Preview ===== -->
+                        <div class="col l-6 m-6 c-12 cv-preview-col">
+                            <div class="cv-sticky">
+                                <div id="cv-preview" class="cv-paper" aria-label="CV preview"></div>
+                                <button type="button" class="cv-btn cv-btn--full" id="cv-print">
+                                    Print or save as PDF <i class="ti-printer"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="footer">
+            <div class="socials">
+                <a href="#" aria-label="Facebook"><i class="ti-facebook"></i></a>
+                <a href="#" aria-label="Instagram"><i class="ti-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="ti-youtube"></i></a>
+            </div>
+            <p class="copyright">StudentFairWork — Aligned with <a href="./index.html#about">UN SDG 8</a></p>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================
+           1. MENU MOBILE (giống index.html)
+           ===================================================== */
+        var header = document.getElementById('header');
+        var mobileMenu = document.getElementById('mobile-menu');
+        var headerHeight = header.clientHeight;
+
+        mobileMenu.onclick = function () {
+            var isClosed = header.clientHeight === headerHeight;
+            header.style.height = isClosed ? 'auto' : null;
+        };
+
+        document.querySelectorAll('#nav li a').forEach(function (link) {
+            link.onclick = function (event) {
+                var isParentMenu = this.nextElementSibling && this.nextElementSibling.classList.contains('subnav');
+                if (isParentMenu) {
+                    event.preventDefault();
+                } else {
+                    header.style.height = null;
+                }
+            };
+        });
+
+        /* =====================================================
+           2. CV BUILDER
+           Mỗi ô nhập có id = "cv-" + tên trường trong FIELDS
+           ===================================================== */
+        const FIELDS = ['name', 'role', 'email', 'phone', 'city', 'summary',
+                        'school', 'major', 'eduyears',
+                        'jobtitle', 'company', 'period', 'jobdesc',
+                        'skills', 'languages'];
+        const MAX_PHOTO_SIZE = 5 * 1024 * 1024;   // 5 MB
+
+        const previewEl   = document.getElementById('cv-preview');
+        const statusEl    = document.getElementById('cv-status');
+        const photoInput  = document.getElementById('cv-photo');
+        const photoRemove = document.getElementById('cv-photo-remove');
+
+        let photoData = '';   // ảnh thẻ dạng data URL, rỗng nếu chưa có
+
+        function input(field) {
+            return document.getElementById('cv-' + field);
+        }
+
+        // Chống chèn HTML: mọi chữ người dùng gõ đều được escape trước khi vẽ
+        function esc(text) {
+            return text.replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function splitList(text, separator) {
+            return text.split(separator)
+                .map(function (item) { return item.trim(); })
+                .filter(function (item) { return item.length > 0; });
+        }
+
+        function readForm() {
+            const data = {};
+            FIELDS.forEach(function (f) { data[f] = input(f).value.trim(); });
+            return data;
+        }
+
+        // Một mục của CV: tiêu đề xanh luôn hiện, nội dung trống thì hiện gợi ý mờ
+        function block(title, bodyHtml, hint) {
+            const isEmpty = !bodyHtml;
+            return '<div class="cv-block' + (isEmpty ? ' is-empty' : '') + '">' +
+                '<h3 class="cv-title">' + title + '</h3>' +
+                (isEmpty ? '<p class="cv-hint">' + hint + '</p>' : bodyHtml) +
+                '</div>';
+        }
+
+        /* ----- Vẽ CV ----- */
+        function renderCV() {
+            const d = readForm();
+            let html = '';
+
+            // Đầu CV: chữ bên trái, ảnh thẻ bên phải
+            const contact = [d.email, d.phone, d.city].filter(Boolean).map(esc).join('  |  ');
+
+            html += '<div class="cv-head"><div class="cv-head__text">';
+            html += d.name
+                ? '<h2 class="cv-name">' + esc(d.name) + '</h2>'
+                : '<h2 class="cv-name cv-placeholder">Your name</h2>';
+            html += d.role
+                ? '<p class="cv-role">' + esc(d.role) + '</p>'
+                : '<p class="cv-role cv-placeholder">Role you are looking for</p>';
+            html += contact
+                ? '<p class="cv-contact">' + contact + '</p>'
+                : '<p class="cv-contact cv-placeholder">Email  |  Phone  |  City</p>';
+            html += '</div>';
+            html += photoData
+                ? '<img class="cv-photo" src="' + photoData + '" alt="ID photo">'
+                : '<div class="cv-photo cv-photo--empty">ID photo</div>';
+            html += '</div>';
+
+            // Summary
+            html += block('Summary',
+                d.summary ? '<p>' + esc(d.summary).replace(/\n/g, '<br>') + '</p>' : '',
+                'A few lines about you and what you can offer.');
+
+            // Education
+            let edu = '';
+            if (d.school || d.major || d.eduyears) {
+                edu += '<div class="cv-item">';
+                if (d.school) edu += '<p class="cv-item__head">' + esc(d.school) + '</p>';
+                const eduLine = [d.major, d.eduyears].filter(Boolean).map(esc).join('  |  ');
+                if (eduLine) edu += '<p class="cv-item__meta">' + eduLine + '</p>';
+                edu += '</div>';
+            }
+            html += block('Education', edu, 'Your school, major and years.');
+
+            // Experience
+            let exp = '';
+            if (d.jobtitle || d.company || d.period || d.jobdesc) {
+                exp += '<div class="cv-item">';
+                const jobHead = [d.jobtitle, d.company].filter(Boolean).map(esc).join(', ');
+                if (jobHead) exp += '<p class="cv-item__head">' + jobHead + '</p>';
+                if (d.period) exp += '<p class="cv-item__meta">' + esc(d.period) + '</p>';
+                const points = splitList(d.jobdesc, '\n');
+                if (points.length) {
+                    exp += '<ul class="cv-points">' +
+                        points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') +
+                        '</ul>';
+                }
+                exp += '</div>';
+            }
+            html += block('Experience', exp, 'Past jobs or projects. You can leave this empty.');
+
+            // Skills
+            const skills = splitList(d.skills, ',');
+            html += block('Skills',
+                skills.length
+                    ? '<p class="cv-chips">' + skills.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</p>'
+                    : '',
+                'What you are good at.');
+
+            // Languages
+            const langs = splitList(d.languages, ',');
+            html += block('Languages',
+                langs.length
+                    ? '<p class="cv-chips">' + langs.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</p>'
+                    : '',
+                'Languages you speak and your level.');
+
+            previewEl.innerHTML = html;
+        }
+
+        /* ----- Báo trạng thái ----- */
+        let statusTimer;
+        function showStatus(message) {
+            statusEl.textContent = message;
+            clearTimeout(statusTimer);
+            statusTimer = setTimeout(function () { statusEl.textContent = ''; }, 4000);
+        }
+
+        /* ----- Ảnh thẻ ----- */
+        photoInput.addEventListener('change', function () {
+            const file = photoInput.files[0];
+            if (!file) return;
+
+            if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+                showStatus('Please choose a JPG, PNG or WebP image.');
+                photoInput.value = '';
+                return;
+            }
+            if (file.size > MAX_PHOTO_SIZE) {
+                showStatus('That image is over 5 MB. Please choose a smaller one.');
+                photoInput.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function () {
+                photoData = reader.result;
+                photoRemove.hidden = false;
+                renderCV();
+            };
+            reader.onerror = function () {
+                showStatus('Could not read that image. Try another file.');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function removePhoto() {
+            photoData = '';
+            photoInput.value = '';
+            photoRemove.hidden = true;
+            renderCV();
+        }
+        photoRemove.addEventListener('click', removePhoto);
+
+        /* ----- Xóa tất cả ----- */
+        function clearAll() {
+            FIELDS.forEach(function (f) { input(f).value = ''; });
+            removePhoto();
+            showStatus('Cleared.');
+        }
+
+        /* ----- Gắn sự kiện ----- */
+        FIELDS.forEach(function (f) { input(f).addEventListener('input', renderCV); });
+        document.getElementById('cv-clear').addEventListener('click', clearAll);
+        document.getElementById('cv-print').addEventListener('click', function () { window.print(); });
+        document.getElementById('cv-form').addEventListener('submit', function (e) { e.preventDefault(); });
+
+        renderCV();
+    </script>
+<!-- Begin: Header search -->
+<script>
+        /* =====================================================
+           Nút tìm kiếm trên header (dùng chung cho mọi trang)
+           - Bấm biểu tượng kính lúp: mở / đóng ô tìm kiếm
+           - Gõ từ khóa rồi Enter:
+               + ở trang chủ: lọc danh sách jobs rồi cuộn tới đó
+               + ở trang khác: chuyển về trang chủ kèm từ khóa
+           ===================================================== */
+        (function () {
+            var btn   = document.querySelector('#header .search-btn');
+            var bar   = document.getElementById('search-bar');
+            var form  = document.getElementById('search-form');
+            var input = document.getElementById('search-input');
+
+            if (!btn || !bar || !form || !input) return;
+
+            function openBar() {
+                bar.hidden = false;
+                btn.setAttribute('aria-expanded', 'true');
+                input.focus();
+                input.select();
+            }
+
+            function closeBar() {
+                bar.hidden = true;
+                btn.setAttribute('aria-expanded', 'false');
+            }
+
+            function toggleBar() {
+                if (bar.hidden) { openBar(); } else { closeBar(); }
+            }
+
+            btn.addEventListener('click', toggleBar);
+
+            // Dùng được bằng bàn phím (Enter hoặc Space)
+            btn.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleBar();
+                }
+            });
+
+            // Esc để đóng
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !bar.hidden) {
+                    closeBar();
+                    btn.focus();
+                }
+            });
+
+            // Bấm ra ngoài thì đóng
+            document.addEventListener('click', function (e) {
+                if (!bar.hidden && !bar.contains(e.target) && !btn.contains(e.target)) {
+                    closeBar();
+                }
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var keyword = input.value.trim();
+
+                // Trang chủ định nghĩa window.applyJobSearch; các trang khác thì không có
+                if (typeof window.applyJobSearch === 'function') {
+                    window.applyJobSearch(keyword);
+                    closeBar();
+                } else {
+                    window.location.href = './index.html?q=' + encodeURIComponent(keyword) + '#opportunities';
+                }
+            });
+        })();
+</script>
+<!-- End: Header search -->
+</body>
+</html>

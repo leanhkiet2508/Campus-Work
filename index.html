@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student-friendly part-time roles with clear pay, study-first shifts and honest reviews.">
     <link rel="icon" href="./assets/img/avt.jpg" type="image/x-icon"/>
-    <title>W3_band</title>
+    <title>Campus Work</title>
+    <link rel="stylesheet" href="./assets/css/grid.css">
     <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="stylesheet" href="./assets/css/responsive.css">
-    <link rel="stylesheet" href="./assets/css/grid.css">
     <link rel="stylesheet" href="./assets/fonts/themify-icons.css">
 </head>
 <body>
@@ -16,8 +17,8 @@
             <!-- Begin: Nav -->
             <ul id="nav">
                 <li><a href="#">Home</a></li>
-                <li><a href="#band">Band</a></li>
-                <li><a href="#tour">Tour</a></li>
+                <li><a href="#about">SDG 8</a></li>
+                <li><a href="#opportunities">Jobs</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li>
                     <a href="#">
@@ -25,15 +26,15 @@
                         <i class="nav-arrow-down ti-angle-down"></i>
                     </a>
                     <ul class="subnav">
-                        <li><a href="#">Merchandise</a></li>
-                        <li><a href="#">Extras</a></li>
-                        <li><a href="#">Media</a></li>
+                        <li><a href="./quiz.html">Find My Role</a></li>
+                        <li><a href="./cv.html">CV Builder</a></li>
+                        <li><a href="./post-job.html">Post a Job</a></li>
                     </ul>
                 </li>
             </ul>
             <!-- End: Nav -->
             <!-- Begin: Search -->
-            <div class="search-btn">
+            <div class="search-btn" role="button" tabindex="0" aria-label="Search jobs" aria-expanded="false">
                 <i class="search-icon ti-search hide-on-mobile"></i>
             </div>
             <div id="mobile-menu" class="mobile-menu-btn">
@@ -41,93 +42,113 @@
             </div>
             <!-- End: Search -->
         </div>
-        <div id="slider">
+        <!-- Begin: Search bar -->
+        <div id="search-bar" class="search-bar">
+            <form id="search-form" role="search">
+                <input type="search" id="search-input" placeholder="Search jobs, e.g. cafe, tutoring, remote" aria-label="Search jobs" autocomplete="off">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <!-- End: Search bar -->
+
+        <div id="slider" aria-roledescription="carousel" aria-label="Campus work highlights">
+            <!-- 3 slide thật + 1 bản sao của slide 1 ở cuối để chạy vòng mượt -->
+            <div class="slider-track" id="slider-track">
+                <div class="slider-slide slider-slide--1"></div>
+                <div class="slider-slide slider-slide--2"></div>
+                <div class="slider-slide slider-slide--3"></div>
+                <div class="slider-slide slider-slide--1" aria-hidden="true"></div>
+            </div>
+
             <div class="text-content">
-                <h2 class="text-heding">New York</h2>
-                <div class="text-description">The atmosphere in the forest of New York</div>
+                <h2 class="text-heding">Taiwan</h2>
+                <div class="text-description">The opportunities for students in Taiwan</div>
+            </div>
+
+            <div class="slider-dots" id="slider-dots">
+                <button type="button" aria-label="Show slide 1"></button>
+                <button type="button" aria-label="Show slide 2"></button>
+                <button type="button" aria-label="Show slide 3"></button>
             </div>
         </div>
 
         <div id="content">
             <!-- Begin: Introduction -->
-            <div id="band" class="content-section">
-                <h2 class="content-section__heading">THE BAND</h2>
-                <p class="content-section__sub">We love music</p>
+            <div id="about" class="content-section">
+                <h2 class="content-section__heading">SDG 8: DECENT WORK</h2>
+                <p class="content-section__sub">Safe & study-friendly part-time opportunities</p>
 
-                <p class="about-text">We have created a fictional band website. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p class="about-text">Many students take part-time jobs to cover living expenses while studying, yet often face unclear pay, sudden shift changes, or overwork that hurts their classes. StudentFairWork connects students with transparent part-time roles, flexible schedules that respect study hours, and honest feedback from fellow students so everyone can earn fairly and sustainably under SDG 8.</p>
                 <div class="row member-list">
                     <div class="col l-4 m-4 c-12 member-item">
-                        <p class="member-name">Name</p>
-                        <img src="./assets/img/bandmember.jpg" alt="" class="member-img">
+                        <p class="member-name">Clear Pay & Hours</p>
+                        <img src="" alt="Clear Pay & Hours" class="member-img">
                     </div>
                     <div class="col l-4 m-4 c-12 member-item">
-                        <p class="member-name">Name</p>
-                        <img src="./assets/img/bandmember.jpg" alt="" class="member-img">
+                        <p class="member-name">Study-First Shifts</p>
+                        <img src="" alt="Study-First Shifts" class="member-img">
                     </div>
                     <div class="col l-4 m-4 c-12 member-item">
-                        <p class="member-name">Name</p>
-                        <img src="./assets/img/bandmember.jpg" alt="" class="member-img">
+                        <p class="member-name">Real Student Reviews</p>
+                        <img src="" alt="Real Student Reviews" class="member-img">
                     </div>
                     <div class="clear"></div>
                 </div>
             </div>
             <!-- End: Introduction -->
-            <!-- Begin: Tour section -->
-            <div id="tour" class="tour-section">
-                <div class="content-section">
-                    <h2 class="content-section__heading">TOUR DATES</h2>
-                    <p class="content-section__sub">Remember to book your tickets!</p>
 
-                    <!-- Tickets -->
-                    <ul class="tickets-list">
-                        <li>September <span class="tickets__sold">Sold out</span></li>
-                        <li>October <span class="tickets__sold">Sold out</span></li>
-                        <li>November <span class="tickets__quantity">3</span></li>
+            <!-- Begin: Opportunities section -->
+            <div id="opportunities" class="opportunities-section">
+                <div class="content-section">
+                    <h2 class="content-section__heading">STUDENT ROLES</h2>
+                    <p class="content-section__sub">Checked schedules & verified student feedback</p>
+
+                    <!-- Shift status -->
+                    <ul class="shift-list">
+                        <li>Weekday Mornings <span class="shift-status shift-status--full">Full</span></li>
+                        <li>Weekday Evenings <span class="shift-status shift-status--full">Full</span></li>
+                        <li>Mornings & Weekends <span class="shift-status shift-status--full">Full</span></li>
+                        <li>Evenings & Weekends <span class="shift-status shift-status--open">Open</span></li>
+                        <li>Available Openings <span class="shift-quantity" id="open-count">0</span></li>
                     </ul>
 
-                    <!-- Places -->
-                    <div class="row places-list">
-                        <div class="col l-4 m-4 c-12 places-item">
-                            <img src="./assets/img/tour/newyork.jpg" alt="New York" class="places-item__img">
-                            <div class="places-item__info">
-                                <h3 class="places-item__name">New York</h3>
-                                <p class="places-item__date">Fri 27 Nov 2016</p>
-                                <p class="places-item__description">Praesent tincidunt sed tellus ut rutrum sed vitae justo.</p>
-                                <button class="btn mobile-btn js-buy-tickets">Buy Tickets</button>
-                            </div>
+                    <!-- Bộ lọc -->
+                    <div class="jobs-toolbar">
+                        <input type="search" id="job-search" class="jobs-search" placeholder="Search roles, e.g. cafe, tutoring" aria-label="Search roles">
+
+                        <div class="jobs-filters" role="group" aria-label="Filter by shift">
+                            <button type="button" class="filter-btn is-active" data-shift="all">All shifts</button>
+                            <button type="button" class="filter-btn" data-shift="morning">Mornings</button>
+                            <button type="button" class="filter-btn" data-shift="evening">Evenings</button>
+                            <button type="button" class="filter-btn" data-shift="weekend">Weekends</button>
+                            <button type="button" class="filter-btn" data-shift="flexible">Flexible</button>
                         </div>
-                        <div class="col l-4 m-4 c-12 places-item">
-                            <img src="./assets/img/tour/paris.jpg" alt="Paris" class="places-item__img">
-                            <div class="places-item__info">
-                                <h3 class="places-item__name">Paris</h3>
-                                <p class="places-item__date">Sat 28 Nov 2016</p>
-                                <p class="places-item__description">Praesent tincidunt sed tellus ut rutrum sed vitae justo.</p>
-                                <button class="btn mobile-btn js-buy-tickets">Buy Tickets</button>
-                            </div>
-                        </div>
-                        <div class="col l-4 m-4 c-12 places-item">
-                            <img src="./assets/img/tour/sanfransisco.jpg" alt="San Francisco" class="places-item__img">
-                            <div class="places-item__info">
-                                <h3 class="places-item__name">San Francisco</h3>
-                                <p class="places-item__date">Sun 29 Nov 2016</p>
-                                <p class="places-item__description">Praesent tincidunt sed tellus ut rutrum sed vitae justo.</p>
-                                <button class="btn mobile-btn js-buy-tickets">Buy Tickets</button>
-                            </div>
-                        </div>
+
+                        <label class="jobs-open-only">
+                            <input type="checkbox" id="open-only">
+                            Show open roles only
+                        </label>
                     </div>
+
+                    <p id="jobs-count" class="jobs-count" aria-live="polite"></p>
+
+                    <!-- Danh sách việc: JavaScript vẽ vào đây -->
+                    <div id="roles-list" class="row roles-list"></div>
+                    <p id="jobs-empty" class="jobs-empty" hidden>No roles match your filters. Try a different shift or clear the search.</p>
                 </div>
             </div>
-            <!-- End: Tour section -->
+            <!-- End: Opportunities section -->
+
             <!-- Begin: Contact -->
             <div id="contact" class="content-section">
                 <h2 class="content-section__heading">CONTACT</h2>
-                <p class="content-section__sub">Fan? Drop a note!</p>
+                <p class="content-section__sub">Share a job review or ask for advice</p>
 
                 <div class="contact">
                     <div class="row">
-                        <div class="col l-6 m-6 col-2 c-12 contact-info">
-                            <p><i class="ti-location-pin"></i>Chicago, US</p>
-                            <p><i class="ti-mobile"></i>Phone: <a href="tel:+94 918608977">+94 918608977</a></p>
+                        <div class="col l-6 m-6 c-12 contact-info">
+                            <p><i class="ti-location-pin"></i>Taoyuan, TW</p>
+                            <p><i class="ti-mobile"></i>Phone: <a href="tel:+94918608977">+94 918608977</a></p>
                             <p><i class="ti-email"></i>Email: <a href="mailto:leanhkiet2508@gmail.com">leanhkiet2508@gmail.com</a></p>
                         </div>
 
@@ -135,15 +156,15 @@
                             <form action="">
                                 <div class="row">
                                     <div class="col l-6 m-6 c-12">
-                                        <input type="text" name="" placeholder="Name" required id="" class="form-control">
+                                        <input type="text" name="name" placeholder="Name" required id="contact-name" class="form-control">
                                     </div>
                                     <div class="col l-6 m-6 c-12 contact-email">
-                                        <input type="email" name="" placeholder="Email" required id="" class="form-control">
+                                        <input type="email" name="email" placeholder="Email" required id="contact-email" class="form-control">
                                     </div>
                                 </div>
                                 <div class="row mt8">
-                                    <div class="col col-1">
-                                        <input type="text" name="" placeholder="Message" required id="" class="form-control">
+                                    <div class="col c-12">
+                                        <input type="text" name="message" placeholder="Message" required id="contact-message" class="form-control">
                                     </div>
                                 </div>
                                 <input class="btn mobile-btn pull-right mt16" type="submit" value="SEND">
@@ -156,21 +177,21 @@
 
             <!-- Begin: Map -->
             <div class="map-section">
-                <img src="./assets/img/map.jpg" alt="" class="">
+                <img src="./assets/img/map.jpg" alt="Map showing our location" class="">
             </div>
             <!-- End: Map -->
         </div>
 
         <div id="footer">
             <div class="socials">
-                <a href=""><i class="ti-facebook"></i></a>
-                <a href=""><i class="ti-instagram"></i></a>
-                <a href=""><i class="ti-youtube"></i></a>
-                <a href=""><i class="ti-pinterest"></i></a>
-                <a href=""><i class="ti-twitter"></i></a>
-                <a href=""><i class="ti-soundcloud"></i></a>
+                <a href="#" aria-label="Facebook"><i class="ti-facebook"></i></a>
+                <a href="#" aria-label="Instagram"><i class="ti-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="ti-youtube"></i></a>
+                <a href="#" aria-label="Pinterest"><i class="ti-pinterest"></i></a>
+                <a href="#" aria-label="Twitter"><i class="ti-twitter"></i></a>
+                <a href="#" aria-label="SoundCloud"><i class="ti-soundcloud"></i></a>
             </div>
-            <p class="copyright">Powered by <a href="">W3_band</a></p>
+            <p class="copyright">StudentFairWork — Aligned with <a href="#about">UN SDG 8</a></p>
         </div>
     </div>
 
@@ -193,9 +214,9 @@
         var menuItems = document.querySelectorAll('#nav li a[href*="#"]');
         for (var i = 0; i < menuItems.length; i++) {
             var menuItem = menuItems[i];
-        
+
             menuItem.onclick = function(event) {
-                var isParentMenu = this.nextElementSibling && this.nextElementSibling.contains('subnav');
+                var isParentMenu = this.nextElementSibling && this.nextElementSibling.classList.contains('subnav');
                 if (isParentMenu) {
                     event.preventDefault();
                 } else {
@@ -206,60 +227,450 @@
     </script>
     <!-- End: Open/Close Menu -->
 
-    <!-- Begin: Modal Buy-tickets -->
+    <!-- Begin: Modal Quick Apply -->
     <div class="modal js-modal">
-        <div class="modal-container js-modal-container">
-            <div class="modal-close js-modal-close">
+        <div class="modal-container js-modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-close js-modal-close" aria-label="Close">
                 <i class="ti-close"></i>
             </div>
             <div class="modal-header">
-                <i class="modal-header-icon ti-bag"></i>
-                Tickets
+                <i class="modal-header-icon ti-briefcase"></i>
+                <span id="modal-title">Apply</span>
             </div>
-            <div class="modal-body">
-                <label for="quantity" class="modal-label">
-                    <i class="ti-shopping-cart"></i>
-                    Tickets, 15$ per person
-                </label>
-                <input id="quantity" type="text" class="modal-input" placeholder="How many?">
-                <label for="mail" class="modal-label">
-                    <i class="ti-user"></i>
-                    Send to
-                </label>
-                <input id="mail" type="text" class="modal-input" placeholder="Enter E-mail">
-                <button id="buy-tickets">
-                    Pay <i class="ti-check"></i>
-                </button>
-            </div>
+
+            <form class="modal-body" id="apply-form" novalidate>
+                <p class="modal-role">Job you want to apply for: <strong id="modal-role-name">-</strong></p>
+
+                <label for="apply-name" class="modal-label"><i class="ti-user"></i> Full name</label>
+                <input id="apply-name" name="name" type="text" class="modal-input" placeholder="Full name" required>
+
+                <label for="apply-email" class="modal-label"><i class="ti-email"></i> Your contact</label>
+                <input id="apply-email" name="email" type="email" class="modal-input" placeholder="Enter E-mail" required>
+
+                <label for="apply-hours" class="modal-label"><i class="ti-time"></i> Hours you can work per week</label>
+                <input id="apply-hours" name="hours" type="number" min="1" max="40" class="modal-input" placeholder="e.g. 12" required>
+
+                <p id="apply-error" class="apply-error" role="alert" hidden></p>
+                <button id="quick-apply" type="submit">Send <i class="ti-check"></i></button>
+            </form>
+
+            <p id="apply-success" class="apply-success" hidden></p>
+
             <footer class="modal-footer">
-                <p class="modal-help">Need <a href="">help?</a></p>
+                <p class="modal-help">Need <a href="#contact" class="js-modal-contact">help?</a></p>
             </footer>
         </div>
     </div>
+    <!-- End: Modal Quick Apply -->
+
+    <!-- Begin: Banner slider -->
     <script>
-        const buyBtns = document.querySelectorAll('.js-buy-tickets')
-        const modal = document.querySelector('.js-modal')
-        const modalClose = document.querySelector('.js-modal-close')
-        const modalContainer = document.querySelector('.js-modal-container')
+        (function () {
+            var track = document.getElementById('slider-track');
+            var dots  = document.querySelectorAll('#slider-dots button');
+            var total = dots.length;      // số slide thật (slide thứ 4 chỉ là bản sao của slide 1)
+            var INTERVAL = 4000;          // 4 giây đổi một lần
+            var index = 0;
+            var timer = null;
+            var reduceMotion = window.matchMedia &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        function showBuyTickets() {
-            modal.classList.add('open')
-        }
+            function setActiveDot() {
+                dots.forEach(function (dot, i) {
+                    var active = i === index % total;
+                    dot.classList.toggle('is-active', active);
+                    dot.setAttribute('aria-current', active ? 'true' : 'false');
+                });
+            }
 
-        function hideBuyTickets() {
-            modal.classList.remove('open')
-        }
+            // animate = false: nhảy thẳng tới vị trí mới, không có hiệu ứng lướt
+            function goTo(i, animate) {
+                track.style.transition = animate === false ? 'none' : '';
+                index = i;
+                track.style.transform = 'translateX(-' + (index * 100) + '%)';
+                setActiveDot();
+            }
 
-        for (const buyBtn of buyBtns) {
-            buyBtn.addEventListener('click', showBuyTickets)
-        }
+            function next() {
+                goTo(index + 1);
+            }
 
-        modalClose.addEventListener('click', hideBuyTickets)
-        modal.addEventListener('click', hideBuyTickets)
-        modalContainer.addEventListener('click', function(event) {
-            event.stopPropagation()
-        })
+            // Lướt tới bản sao slide 1 xong thì lặng lẽ nhảy về slide 1 thật
+            track.addEventListener('transitionend', function (e) {
+                if (e.target !== track) return;
+                if (index === total) {
+                    goTo(0, false);
+                    void track.offsetWidth;        // ép vẽ lại để lần lướt sau có hiệu ứng
+                    track.style.transition = '';
+                }
+            });
+
+            function stop() {
+                clearInterval(timer);
+                timer = null;
+            }
+
+            function start() {
+                stop();
+                if (!reduceMotion) timer = setInterval(next, INTERVAL);
+            }
+
+            dots.forEach(function (dot, i) {
+                dot.addEventListener('click', function () {
+                    goTo(i);
+                    start();                       // tính lại 4 giây từ lúc bấm
+                });
+            });
+
+            // Tab bị ẩn thì dừng, quay lại thì chạy tiếp
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) { stop(); } else { start(); }
+            });
+
+            setActiveDot();
+            start();
+        })();
     </script>
-    <!-- End: Modal Buy-tickets -->
+    <!-- End: Banner slider -->
+
+    <!-- Begin: Jobs script -->
+    <script>
+        /* =====================================================
+           1. DỮ LIỆU: thêm / xóa việc chỉ cần sửa mảng này
+           shift:  morning | evening | weekend | flexible
+           status: open | full
+           ===================================================== */
+        const JOBS = [
+            { id: 1, title: "Cafe & Service Crew", icon: "ti-cup", shift: "evening", mode: "On-site",
+              pay: "$12–14/hr", hours: "10–15 hrs/week", status: "open",
+              desc: "Clear hourly wage, guaranteed breaks and exam-week shift swaps.",
+              perks: ["Free drink each shift", "Swap shifts in exams"] },
+
+            { id: 2, title: "Event & Campus Crew", icon: "ti-microphone", shift: "weekend", mode: "On-site",
+              pay: "$15/hr", hours: "6–10 hrs/week", status: "open",
+              desc: "Fixed event pay and meals provided. No clash with weekday classes.",
+              perks: ["Meal support", "Paid per event"] },
+
+            { id: 3, title: "Assistant & Tutoring", icon: "ti-pencil-alt", shift: "flexible", mode: "Remote / Hybrid",
+              pay: "$14–18/hr", hours: "5–12 hrs/week", status: "open",
+              desc: "Skill-building tasks with predictable weekly hours and fair pay.",
+              perks: ["Choose your hours", "Good for your CV"] },
+
+            { id: 4, title: "Library Desk Assistant", icon: "ti-book", shift: "morning", mode: "On-site",
+              pay: "$11–13/hr", hours: "8–12 hrs/week", status: "full",
+              desc: "Shelve books and help students at the front desk. Quiet time to study between tasks.",
+              perks: ["Study during quiet hours", "Fixed weekly schedule"] },
+
+            { id: 5, title: "Bookstore Sales Helper", icon: "ti-shopping-cart", shift: "weekend", mode: "On-site",
+              pay: "$12/hr + bonus", hours: "8–16 hrs/week", status: "open",
+              desc: "Serve customers and restock shelves on Saturdays and Sundays.",
+              perks: ["Staff discount", "Weekend-only option"] },
+
+            { id: 6, title: "Social Media Assistant", icon: "ti-instagram", shift: "flexible", mode: "Remote",
+              pay: "$13–16/hr", hours: "6–10 hrs/week", status: "open",
+              desc: "Schedule posts and reply to comments for local student businesses.",
+              perks: ["Work from home", "Portfolio-building"] },
+
+            { id: 7, title: "Lab Setup Helper", icon: "ti-microscope", shift: "morning", mode: "On-site",
+              pay: "$13/hr", hours: "6–9 hrs/week", status: "open",
+              desc: "Prepare equipment before morning labs. Short shifts end before noon classes.",
+              perks: ["Short shifts", "Hands-on experience"] },
+
+            { id: 8, title: "Delivery & Errands Runner", icon: "ti-package", shift: "evening", mode: "On-site",
+              pay: "$10/hr + tips", hours: "8–14 hrs/week", status: "full",
+              desc: "Deliver food and parcels around campus within the evening window.",
+              perks: ["Keep 100% of tips", "Bike allowance"] },
+
+            { id: 9, title: "Language Exchange Host", icon: "ti-world", shift: "evening", mode: "Hybrid",
+              pay: "$14/hr", hours: "4–8 hrs/week", status: "open",
+              desc: "Lead small conversation groups for international students.",
+              perks: ["Meet new people", "Training provided"] }
+        ];
+
+        const SHIFT_LABEL = { morning: "Mornings", evening: "Evenings", weekend: "Weekends", flexible: "Flexible" };
+
+        /* Bài đăng từ trang post-job.html (lưu trong localStorage của trình duyệt).
+           Dữ liệu được làm sạch trước khi đưa vào danh sách. */
+        function esc(text) {
+            return String(text).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function loadPostedJobs() {
+            let list;
+            try {
+                list = JSON.parse(localStorage.getItem('campuswork-posted-jobs'));
+            } catch (err) {
+                return [];
+            }
+            if (!Array.isArray(list)) return [];
+
+            return list.filter(function (j) {
+                return j && typeof j.title === 'string' &&
+                       Object.prototype.hasOwnProperty.call(SHIFT_LABEL, j.shift);
+            }).map(function (j) {
+                return {
+                    id: Number(j.id) || 0,
+                    title: esc(j.title),
+                    company: esc(j.company || ''),
+                    icon: /^ti-[a-z-]+$/.test(j.icon) ? j.icon : 'ti-briefcase',
+                    shift: j.shift,
+                    mode: esc(j.mode || 'On-site'),
+                    pay: esc(j.pay || ''),
+                    hours: esc(j.hours || ''),
+                    status: 'open',
+                    desc: esc(j.desc || ''),
+                    perks: Array.isArray(j.perks) ? j.perks.map(esc) : []
+                };
+            });
+        }
+
+        // Danh sách gốc + bài đăng. Bài mới đăng hiện lên đầu danh sách.
+        const BASE_JOBS = JOBS.slice();
+
+        function refreshJobs() {
+            JOBS.length = 0;
+            Array.prototype.push.apply(JOBS, loadPostedJobs().reverse().concat(BASE_JOBS));
+        }
+        refreshJobs();
+
+        /* =====================================================
+           2. VẼ DANH SÁCH + LỌC
+           ===================================================== */
+        const listEl     = document.getElementById('roles-list');
+        const emptyEl    = document.getElementById('jobs-empty');
+        const countEl    = document.getElementById('jobs-count');
+        const searchEl   = document.getElementById('job-search');
+        const openOnly   = document.getElementById('open-only');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        let currentShift = 'all';
+
+        // Số việc còn trống ở danh sách trạng thái phía trên
+        function updateOpenCount() {
+            document.getElementById('open-count').textContent =
+                JOBS.filter(function (j) { return j.status === 'open'; }).length;
+        }
+        updateOpenCount();
+
+        function cardHTML(job) {
+            const isFull = job.status === 'full';
+            return `
+            <div class="col l-4 m-6 c-12 roles-item">
+                <article class="roles-card ${isFull ? 'is-full' : ''}">
+                    <div class="roles-card__top">
+                        <i class="roles-card__icon ${job.icon}"></i>
+                        <span class="shift-status shift-status--${job.status}">${isFull ? 'Full' : 'Open'}</span>
+                    </div>
+                    <h3 class="roles-card__name">${job.title}</h3>
+                    <p class="roles-card__meta">${job.company ? job.company + ' · ' : ''}${SHIFT_LABEL[job.shift]} · ${job.mode}</p>
+                    <p class="roles-card__pay">${job.pay} <span>${job.hours}</span></p>
+                    <p class="roles-card__desc">${job.desc}</p>
+                    <ul class="roles-card__perks">
+                        ${job.perks.map(function (p) { return '<li>' + p + '</li>'; }).join('')}
+                    </ul>
+                    <button class="btn mobile-btn js-quick-apply" data-id="${job.id}" ${isFull ? 'disabled' : ''}>
+                        ${isFull ? 'Currently full' : 'Quick Apply'}
+                    </button>
+                </article>
+            </div>`;
+        }
+
+        function render() {
+            const keyword = searchEl.value.trim().toLowerCase();
+
+            const result = JOBS.filter(function (job) {
+                const matchShift  = currentShift === 'all' || job.shift === currentShift;
+                const matchOpen   = !openOnly.checked || job.status === 'open';
+                const matchSearch = !keyword ||
+                    [job.title, job.company, job.desc, job.mode, SHIFT_LABEL[job.shift], job.perks.join(' ')]
+                        .join(' ').toLowerCase().includes(keyword);
+                return matchShift && matchOpen && matchSearch;
+            });
+
+            listEl.innerHTML = result.map(cardHTML).join('');
+            emptyEl.hidden = result.length > 0;
+            countEl.textContent = 'Showing ' + result.length + ' of ' + JOBS.length + ' roles';
+        }
+
+        filterBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
+                btn.classList.add('is-active');
+                currentShift = btn.dataset.shift;
+                render();
+            });
+        });
+        searchEl.addEventListener('input', render);
+        openOnly.addEventListener('change', render);
+        render();
+
+        /* Tìm kiếm từ nút kính lúp trên header (assets/js/search.js gọi hàm này).
+           Xóa các bộ lọc khác để từ khóa tìm trên toàn bộ danh sách. */
+        window.applyJobSearch = function (keyword) {
+            searchEl.value = keyword;
+            currentShift = 'all';
+            filterBtns.forEach(function (b) {
+                b.classList.toggle('is-active', b.dataset.shift === 'all');
+            });
+            openOnly.checked = false;
+            render();
+            document.getElementById('opportunities').scrollIntoView();
+        };
+
+        // Đến từ trang khác với ?q=tu-khoa thì tìm luôn khi trang tải xong
+        window.addEventListener('load', function () {
+            const q = new URLSearchParams(window.location.search).get('q');
+            if (q !== null) window.applyJobSearch(q);
+        });
+
+        // Nếu trang này đang mở ở tab khác lúc có bài mới được đăng, tự cập nhật ngay
+        window.addEventListener('storage', function (e) {
+            if (e.key === 'campuswork-posted-jobs') {
+                refreshJobs();
+                updateOpenCount();
+                render();
+            }
+        });
+
+        /* =====================================================
+           3. MODAL ỨNG TUYỂN
+           Dùng event delegation vì thẻ bị vẽ lại mỗi lần lọc
+           ===================================================== */
+        const modal          = document.querySelector('.js-modal');
+        const modalClose     = document.querySelector('.js-modal-close');
+        const modalContainer = document.querySelector('.js-modal-container');
+        const roleNameEl     = document.getElementById('modal-role-name');
+        const form           = document.getElementById('apply-form');
+        const errorEl        = document.getElementById('apply-error');
+        const successEl      = document.getElementById('apply-success');
+
+        function openModal(job) {
+            roleNameEl.textContent = job.title;
+            form.hidden = false;
+            form.reset();
+            errorEl.hidden = true;
+            successEl.hidden = true;
+            modal.classList.add('open');
+            document.getElementById('apply-name').focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+        }
+
+        listEl.addEventListener('click', function (e) {
+            const btn = e.target.closest('.js-quick-apply');
+            if (!btn || btn.disabled) return;
+            const job = JOBS.find(function (j) { return j.id === Number(btn.dataset.id); });
+            if (job) openModal(job);
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', closeModal);
+        modalContainer.addEventListener('click', function (e) { e.stopPropagation(); });
+        document.querySelector('.js-modal-contact').addEventListener('click', closeModal);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name  = form.elements['name'].value.trim();
+            const email = form.elements['email'].value.trim();
+            const hours = Number(form.elements['hours'].value);
+
+            if (!name || !/^\S+@\S+\.\S+$/.test(email) || !hours) {
+                errorEl.textContent = 'Please enter your name, a valid email and your weekly hours.';
+                errorEl.hidden = false;
+                return;
+            }
+            errorEl.hidden = true;
+
+            // Theo tinh thần SDG 8: làm quá nhiều giờ sẽ ảnh hưởng việc học
+            let note = '';
+            if (hours > 20) {
+                note = ' Heads up: more than 20 hours a week can affect your classes, so consider fewer hours.';
+            }
+
+            form.hidden = true;
+            successEl.textContent = 'Thanks ' + name + '! Your application for ' + roleNameEl.textContent + ' was sent.' + note;
+            successEl.hidden = false;
+        });
+    </script>
+    <!-- End: Jobs script -->
+<!-- Begin: Header search -->
+<script>
+        /* Nút tìm kiếm trên header (có ở mọi trang).
+           - Bấm kính lúp: mở / đóng ô tìm kiếm
+           - Gõ từ khóa rồi Enter:
+               + trang chủ: lọc danh sách jobs rồi cuộn tới đó
+               + trang khác: chuyển về trang chủ kèm từ khóa */
+        (function () {
+            var btn   = document.querySelector('#header .search-btn');
+            var bar   = document.getElementById('search-bar');
+            var form  = document.getElementById('search-form');
+            var input = document.getElementById('search-input');
+
+            if (!btn || !bar || !form || !input) return;
+
+            function isOpen() {
+                return bar.classList.contains('is-open');
+            }
+
+            function openBar() {
+                bar.classList.add('is-open');
+                btn.setAttribute('aria-expanded', 'true');
+                setTimeout(function () { input.focus(); }, 0);
+            }
+
+            function closeBar() {
+                bar.classList.remove('is-open');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+
+            function toggleBar() {
+                if (isOpen()) { closeBar(); } else { openBar(); }
+            }
+
+            btn.addEventListener('click', toggleBar);
+
+            // Dùng được bằng bàn phím (Enter hoặc Space) khi đang chọn nút kính lúp
+            btn.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleBar();
+                }
+            });
+
+            // Esc để đóng
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && isOpen()) {
+                    closeBar();
+                    btn.focus();
+                }
+            });
+
+            // Bấm ra ngoài thì đóng
+            document.addEventListener('click', function (e) {
+                if (isOpen() && !bar.contains(e.target) && !btn.contains(e.target)) {
+                    closeBar();
+                }
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var keyword = input.value.trim();
+
+                // Trang chủ định nghĩa window.applyJobSearch; các trang khác thì không có
+                if (typeof window.applyJobSearch === 'function') {
+                    window.applyJobSearch(keyword);
+                    closeBar();
+                } else {
+                    window.location.href = './index.html?q=' + encodeURIComponent(keyword) + '#opportunities';
+                }
+            });
+        })();
+</script>
+<!-- End: Header search -->
 </body>
 </html>

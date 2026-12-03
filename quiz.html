@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Answer 6 quick questions about your personality and find the student part-time role that fits you.">
+    <link rel="icon" href="./assets/img/avt.jpg" type="image/x-icon"/>
+    <title>Find My Role | Campus Work</title>
+    <link rel="stylesheet" href="./assets/css/grid.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
+    <link rel="stylesheet" href="./assets/fonts/themify-icons.css">
+</head>
+<body>
+    <div id="main">
+        <!-- Begin: Nav (giống index.html, chỉ đổi link để quay về trang chủ) -->
+        <div id="header">
+            <ul id="nav">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./index.html#about">SDG 8</a></li>
+                <li><a href="./index.html#opportunities">Jobs</a></li>
+                <li><a href="./index.html#contact">Contact</a></li>
+                <li>
+                    <a href="#">
+                        More
+                        <i class="nav-arrow-down ti-angle-down"></i>
+                    </a>
+                    <ul class="subnav">
+                        <li><a href="./quiz.html">Find My Role</a></li>
+                        <li><a href="./cv.html">CV Builder</a></li>
+                        <li><a href="./post-job.html">Post a Job</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="search-btn" role="button" tabindex="0" aria-label="Search jobs" aria-expanded="false">
+                <i class="search-icon ti-search hide-on-mobile"></i>
+            </div>
+            <div id="mobile-menu" class="mobile-menu-btn">
+                <i class="menu-icon ti-menu"></i>
+            </div>
+        </div>
+        <!-- Begin: Search bar -->
+        <div id="search-bar" class="search-bar" hidden>
+            <form id="search-form" role="search">
+                <input type="search" id="search-input" placeholder="Search jobs, e.g. cafe, tutoring, remote" aria-label="Search jobs" autocomplete="off">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <!-- End: Search bar -->
+        <!-- End: Nav -->
+
+        <div id="content">
+            <div class="quiz-section">
+                <div class="content-section">
+                    <h2 class="content-section__heading">FIND MY ROLE</h2>
+                    <p class="content-section__sub">6 quick questions, no right or wrong answers</p>
+
+                    <div class="quiz-card">
+                        <!-- ===== Màn hình câu hỏi ===== -->
+                        <div id="quiz-view">
+                            <div class="quiz-progress"><div class="quiz-progress__bar" id="quiz-bar"></div></div>
+                            <p class="quiz-count" id="quiz-count"></p>
+                            <h3 class="quiz-question" id="quiz-question" tabindex="-1"></h3>
+                            <div class="quiz-options" id="quiz-options"></div>
+                            <button type="button" class="quiz-back" id="quiz-back" hidden>Back</button>
+                        </div>
+
+                        <!-- ===== Màn hình kết quả ===== -->
+                        <div id="quiz-result" aria-live="polite" hidden></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="footer">
+            <div class="socials">
+                <a href="#" aria-label="Facebook"><i class="ti-facebook"></i></a>
+                <a href="#" aria-label="Instagram"><i class="ti-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="ti-youtube"></i></a>
+            </div>
+            <p class="copyright">StudentFairWork — Aligned with <a href="./index.html#about">UN SDG 8</a></p>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================
+           1. MENU MOBILE (giống index.html)
+           ===================================================== */
+        var header = document.getElementById('header');
+        var mobileMenu = document.getElementById('mobile-menu');
+        var headerHeight = header.clientHeight;
+
+        mobileMenu.onclick = function () {
+            var isClosed = header.clientHeight === headerHeight;
+            header.style.height = isClosed ? 'auto' : null;
+        };
+
+        document.querySelectorAll('#nav li a').forEach(function (link) {
+            link.onclick = function (event) {
+                var isParentMenu = this.nextElementSibling && this.nextElementSibling.classList.contains('subnav');
+                if (isParentMenu) {
+                    event.preventDefault();
+                } else {
+                    header.style.height = null;
+                }
+            };
+        });
+
+        /* =====================================================
+           2. DỮ LIỆU
+           5 nét tính cách. Mỗi đáp án cộng 1 điểm cho 1 nét,
+           mỗi việc gắn với 2 nét. Điểm việc = tổng điểm 2 nét đó.
+           ===================================================== */
+        const TRAITS = {
+            social:    { name: 'Social',          text: 'You get energy from being around people.' },
+            calm:      { name: 'Calm & focused',  text: 'You do your best work in quiet, steady focus.' },
+            active:    { name: 'Active',          text: 'You like staying on your feet and getting things done.' },
+            creative:  { name: 'Creative',        text: 'You like making and improving things.' },
+            organized: { name: 'Organized',       text: 'You like clear plans and finished checklists.' }
+        };
+
+        const QUESTIONS = [
+            { q: 'A group project just started. What do you naturally do?',
+              options: [
+                { text: 'Get everyone talking and sharing ideas', trait: 'social' },
+                { text: 'Make a plan with clear deadlines',        trait: 'organized' },
+                { text: 'Suggest an unusual idea nobody tried',    trait: 'creative' },
+                { text: 'Take my part and do it quietly and carefully', trait: 'calm' }
+              ] },
+            { q: 'You have a free Saturday. What sounds best?',
+              options: [
+                { text: 'Out with a big group of friends',          trait: 'social' },
+                { text: 'Sports, a hike, or anything that moves',   trait: 'active' },
+                { text: 'A book or a series at home',               trait: 'calm' },
+                { text: 'Drawing, music, writing or making something', trait: 'creative' }
+              ] },
+            { q: 'Something goes wrong at the last minute. You...',
+              options: [
+                { text: 'Check my list and fix it step by step',    trait: 'organized' },
+                { text: 'Move fast and fix it by hand',             trait: 'active' },
+                { text: 'Ask people around me for help',            trait: 'social' },
+                { text: 'Find a different way around the problem',  trait: 'creative' }
+              ] },
+            { q: 'Which sounds like a good day at work?',
+              options: [
+                { text: 'Busy, with lots of different people',      trait: 'social' },
+                { text: 'Quiet, with few interruptions',            trait: 'calm' },
+                { text: 'On my feet and always moving',             trait: 'active' },
+                { text: 'Time to make things look good',            trait: 'creative' }
+              ] },
+            { q: 'Your friends would describe you as...',
+              options: [
+                { text: 'The friendly one',     trait: 'social' },
+                { text: 'The reliable one',     trait: 'organized' },
+                { text: 'The energetic one',    trait: 'active' },
+                { text: 'The imaginative one',  trait: 'creative' }
+              ] },
+            { q: 'When do you have the most energy for work?',
+              options: [
+                { text: 'Mornings',                  shift: 'morning' },
+                { text: 'Evenings',                  shift: 'evening' },
+                { text: 'Weekends',                  shift: 'weekend' },
+                { text: 'It changes week to week',   shift: 'flexible' }
+              ] }
+        ];
+
+        // Giống 9 việc ở index.html, thêm trường traits
+        const JOBS = [
+            { title: 'Cafe & Service Crew',       icon: 'ti-cup',          traits: ['social', 'organized'], shift: 'evening',  mode: 'On-site',         pay: '$12–14/hr',     hours: '10–15 hrs/week' },
+            { title: 'Event & Campus Crew',       icon: 'ti-microphone',   traits: ['active', 'social'],    shift: 'weekend',  mode: 'On-site',         pay: '$15/hr',        hours: '6–10 hrs/week' },
+            { title: 'Assistant & Tutoring',      icon: 'ti-pencil-alt',   traits: ['calm', 'social'],      shift: 'flexible', mode: 'Remote / Hybrid', pay: '$14–18/hr',     hours: '5–12 hrs/week' },
+            { title: 'Library Desk Assistant',    icon: 'ti-book',         traits: ['calm', 'organized'],   shift: 'morning',  mode: 'On-site',         pay: '$11–13/hr',     hours: '8–12 hrs/week' },
+            { title: 'Bookstore Sales Helper',    icon: 'ti-shopping-cart',traits: ['calm', 'creative'],    shift: 'weekend',  mode: 'On-site',         pay: '$12/hr + bonus',hours: '8–16 hrs/week' },
+            { title: 'Social Media Assistant',    icon: 'ti-instagram',    traits: ['creative', 'calm'],    shift: 'flexible', mode: 'Remote',          pay: '$13–16/hr',     hours: '6–10 hrs/week' },
+            { title: 'Lab Setup Helper',          icon: 'ti-microscope',   traits: ['organized', 'active'], shift: 'morning',  mode: 'On-site',         pay: '$13/hr',        hours: '6–9 hrs/week' },
+            { title: 'Delivery & Errands Runner', icon: 'ti-package',      traits: ['active', 'organized'], shift: 'evening',  mode: 'On-site',         pay: '$10/hr + tips', hours: '8–14 hrs/week' },
+            { title: 'Language Exchange Host',    icon: 'ti-world',        traits: ['social', 'creative'],  shift: 'evening',  mode: 'Hybrid',          pay: '$14/hr',        hours: '4–8 hrs/week' }
+        ];
+
+        const SHIFT_LABEL = { morning: 'Mornings', evening: 'Evenings', weekend: 'Weekends', flexible: 'Flexible' };
+
+        /* =====================================================
+           3. TRẠNG THÁI + VẼ CÂU HỎI
+           ===================================================== */
+        const viewEl     = document.getElementById('quiz-view');
+        const resultEl   = document.getElementById('quiz-result');
+        const barEl      = document.getElementById('quiz-bar');
+        const countEl    = document.getElementById('quiz-count');
+        const questionEl = document.getElementById('quiz-question');
+        const optionsEl  = document.getElementById('quiz-options');
+        const backBtn    = document.getElementById('quiz-back');
+
+        let current = 0;     // câu hiện tại
+        let answers = [];    // answers[i] = số thứ tự đáp án đã chọn ở câu i
+
+        function showQuestion() {
+            const total = QUESTIONS.length;
+            const item  = QUESTIONS[current];
+
+            countEl.textContent = 'Question ' + (current + 1) + ' of ' + total;
+            barEl.style.width = (current / total * 100) + '%';
+            questionEl.textContent = item.q;
+            backBtn.hidden = current === 0;
+
+            optionsEl.innerHTML = '';
+            item.options.forEach(function (opt, index) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'quiz-option';
+                btn.textContent = opt.text;
+                btn.addEventListener('click', function () { choose(index); });
+                optionsEl.appendChild(btn);
+            });
+
+            questionEl.focus();
+        }
+
+        function choose(index) {
+            answers[current] = index;
+            if (current < QUESTIONS.length - 1) {
+                current++;
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        backBtn.addEventListener('click', function () {
+            if (current > 0) {
+                current--;
+                showQuestion();
+            }
+        });
+
+        /* =====================================================
+           4. TÍNH ĐIỂM + VẼ KẾT QUẢ
+           ===================================================== */
+        function calculate() {
+            const traitScore = { social: 0, calm: 0, active: 0, creative: 0, organized: 0 };
+            let shiftChoice = null;
+
+            answers.forEach(function (answerIndex, qIndex) {
+                const opt = QUESTIONS[qIndex].options[answerIndex];
+                if (opt.trait) traitScore[opt.trait]++;
+                if (opt.shift) shiftChoice = opt.shift;
+            });
+
+            const ranked = JOBS.map(function (job) {
+                let score = traitScore[job.traits[0]] + traitScore[job.traits[1]];
+                if (job.shift === shiftChoice) score += 1;      // cộng điểm nếu đúng ca bạn thích
+                return { job: job, score: score };
+            }).sort(function (a, b) { return b.score - a.score; });
+
+            const topTraits = Object.keys(traitScore)
+                .sort(function (a, b) { return traitScore[b] - traitScore[a]; })
+                .slice(0, 2)
+                .filter(function (t) { return traitScore[t] > 0; });
+
+            return { ranked: ranked, topTraits: topTraits };
+        }
+
+        function traitName(key) {
+            return TRAITS[key].name.toLowerCase();
+        }
+
+        function showResult() {
+            const result = calculate();
+            const best   = result.ranked[0].job;
+            const others = result.ranked.slice(1, 3);
+
+            barEl.style.width = '100%';
+
+            const traitLine = result.topTraits.map(function (t) { return TRAITS[t].name; }).join(' + ');
+            const traitText = result.topTraits.map(function (t) { return TRAITS[t].text; }).join(' ');
+
+            let html = '';
+            html += '<p class="quiz-label">Your personality</p>';
+            html += '<h3 class="quiz-traits">' + traitLine + '</h3>';
+            html += '<p class="quiz-traits-text">' + traitText + '</p>';
+
+            html += '<div class="quiz-top">';
+            html += '<p class="quiz-label">Best match</p>';
+            html += '<i class="quiz-top__icon ' + best.icon + '"></i>';
+            html += '<h3 class="quiz-top__name">' + best.title + '</h3>';
+            html += '<p class="quiz-top__meta">' + SHIFT_LABEL[best.shift] + ' · ' + best.mode + '</p>';
+            html += '<p class="quiz-top__pay">' + best.pay + ' <span>' + best.hours + '</span></p>';
+            html += '<p class="quiz-top__why">This role suits people who are ' +
+                    traitName(best.traits[0]) + ' and ' + traitName(best.traits[1]) + '.</p>';
+            html += '</div>';
+
+            html += '<p class="quiz-label">Also worth a look</p>';
+            html += '<div class="quiz-others">';
+            others.forEach(function (item) {
+                html += '<div class="quiz-other">' +
+                        '<i class="' + item.job.icon + '"></i>' +
+                        '<p class="quiz-other__name">' + item.job.title + '</p>' +
+                        '<p class="quiz-other__meta">' + item.job.pay + ' · ' + SHIFT_LABEL[item.job.shift] + '</p>' +
+                        '</div>';
+            });
+            html += '</div>';
+
+            html += '<div class="quiz-actions">';
+            html += '<a class="cv-btn" href="./index.html#opportunities">See open roles</a>';
+            html += '<button type="button" class="cv-btn cv-btn--ghost quiz-ghost" id="quiz-retry">Take the quiz again</button>';
+            html += '</div>';
+            html += '<p class="quiz-note">This quiz is a starting point, not a verdict. Check the pay, hours and shifts before you apply.</p>';
+
+            resultEl.innerHTML = html;
+            viewEl.hidden = true;
+            resultEl.hidden = false;
+
+            document.getElementById('quiz-retry').addEventListener('click', restart);
+        }
+
+        function restart() {
+            current = 0;
+            answers = [];
+            resultEl.hidden = true;
+            viewEl.hidden = false;
+            showQuestion();
+        }
+
+        showQuestion();
+    </script>
+<!-- Begin: Header search -->
+<script>
+        /* =====================================================
+           Nút tìm kiếm trên header (dùng chung cho mọi trang)
+           - Bấm biểu tượng kính lúp: mở / đóng ô tìm kiếm
+           - Gõ từ khóa rồi Enter:
+               + ở trang chủ: lọc danh sách jobs rồi cuộn tới đó
+               + ở trang khác: chuyển về trang chủ kèm từ khóa
+           ===================================================== */
+        (function () {
+            var btn   = document.querySelector('#header .search-btn');
+            var bar   = document.getElementById('search-bar');
+            var form  = document.getElementById('search-form');
+            var input = document.getElementById('search-input');
+
+            if (!btn || !bar || !form || !input) return;
+
+            function openBar() {
+                bar.hidden = false;
+                btn.setAttribute('aria-expanded', 'true');
+                input.focus();
+                input.select();
+            }
+
+            function closeBar() {
+                bar.hidden = true;
+                btn.setAttribute('aria-expanded', 'false');
+            }
+
+            function toggleBar() {
+                if (bar.hidden) { openBar(); } else { closeBar(); }
+            }
+
+            btn.addEventListener('click', toggleBar);
+
+            // Dùng được bằng bàn phím (Enter hoặc Space)
+            btn.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleBar();
+                }
+            });
+
+            // Esc để đóng
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !bar.hidden) {
+                    closeBar();
+                    btn.focus();
+                }
+            });
+
+            // Bấm ra ngoài thì đóng
+            document.addEventListener('click', function (e) {
+                if (!bar.hidden && !bar.contains(e.target) && !btn.contains(e.target)) {
+                    closeBar();
+                }
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var keyword = input.value.trim();
+
+                // Trang chủ định nghĩa window.applyJobSearch; các trang khác thì không có
+                if (typeof window.applyJobSearch === 'function') {
+                    window.applyJobSearch(keyword);
+                    closeBar();
+                } else {
+                    window.location.href = './index.html?q=' + encodeURIComponent(keyword) + '#opportunities';
+                }
+            });
+        })();
+</script>
+<!-- End: Header search -->
+</body>
+</html>

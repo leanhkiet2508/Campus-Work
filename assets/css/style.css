@@ -138,6 +138,73 @@ html {
     cursor: pointer;
     background-color: #f44336;
 }
+#header .search-btn[aria-expanded="true"] {
+    background-color: #f44336;
+}
+#header .search-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+}
+
+/* Ô tìm kiếm hiện ngay dưới header (mở / đóng bằng class .is-open) */
+#search-bar {
+    display: none;
+    position: fixed;
+    top: 46px;
+    left: 0;
+    right: 0;
+    z-index: 5;                  /* cao hơn header và banner */
+    padding: 12px 16px;
+    background-color: #111;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+#search-bar.is-open {
+    display: block;
+}
+#search-bar form {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+}
+#search-bar input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #000;
+    background-color: #fff;
+    border: 1px solid #ccc;
+}
+#search-bar input:focus {
+    outline: 2px solid #009688;
+    outline-offset: 1px;
+}
+#search-bar button {
+    flex: 0 0 auto;
+    height: 42px;
+    padding: 0 18px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #fff;
+    background-color: #009688;
+    border: none;
+    cursor: pointer;
+}
+#search-bar button:hover {
+    opacity: 0.9;
+}
+@media (max-width: 46.1875em) {
+    #header .search-btn,
+    #search-bar,
+    #search-bar.is-open {
+        display: none;
+    }
+}
 #header .mobile-menu-btn:hover {
     background-color: #ccc;
 }
@@ -158,7 +225,44 @@ html {
     position: relative;
     margin-top: 46px;
     padding-top: 50%;
-    background: url('../img/slider/slider1.jpeg') top center / cover no-repeat;
+    overflow: hidden;
+    background-color: #333;
+}
+
+/* Dải ảnh nằm ngang: dịch sang trái để lướt qua từng slide */
+.slider-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    transition: transform 0.6s ease;
+}
+
+.slider-slide {
+    flex: 0 0 100%;
+    height: 100%;
+    background-color: #333;
+    background-position: top center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.slider-slide--1 { background-image: url('../img/slider/slider1.jpg'); }
+.slider-slide--2 { background-image: url('../img/slider/slider2.jpg'); }
+.slider-slide--3 { background-image: url('../img/slider/slider3.jpg'); }
+
+/* Lớp tối nhẹ ở đáy để chữ trắng luôn đọc được trên mọi ảnh */
+#slider::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 55%);
+    pointer-events: none;
+    z-index: 1;
 }
 
 #slider .text-content {
@@ -168,6 +272,44 @@ html {
     text-align: center;
     color: #fff;
     text-shadow: 0 0 2px #000;
+    z-index: 2;
+}
+
+/* Chấm điều hướng */
+.slider-dots {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 2;
+}
+.slider-dots button {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+}
+.slider-dots button:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+.slider-dots button.is-active {
+    background-color: #fff;
+}
+.slider-dots button:focus-visible {
+    outline: 2px solid #009688;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slider-track {
+        transition: none;
+    }
 }
 
 #slider .text-heding {
@@ -231,33 +373,46 @@ html {
     border-radius: 4px;
 }
 
-/* --- Toursection --- */
-.tour-section {
+/* --- Opportunities section --- */
+.opportunities-section {
     color: #fff;
     background-color: #000;
 }
 
-.tickets-list {
+/* Rộng hơn mặc định (800px) để đủ chỗ cho 3 cột thẻ */
+#content .opportunities-section .content-section {
+    width: 1100px;
+}
+
+/* Danh sách trạng thái ca */
+.shift-list {
     background-color: #fff;
     margin-top: 40px;
     list-style: none;
 }
 
-.tickets-list li {
+.shift-list li {
     font-size: 15px;
     color: #757575;
     padding: 11px 16px;
     border-bottom: 1px solid #ddd;
 }
 
-.tickets__sold {
-    background-color: #f44336;
+/* Nhãn Full / Open (class chung + class màu) */
+.shift-status {
     color: #fff;
-    padding: 3px 4px;
+    font-size: 13px;
+    padding: 3px 8px;
     margin-left: 16px;
 }
+.shift-status--full {
+    background-color: #f44336;
+}
+.shift-status--open {
+    background-color: #009688;
+}
 
-.tickets__quantity {
+.shift-quantity {
     float: right;
     width: 24px;
     height: 24px;
@@ -269,40 +424,171 @@ html {
     margin-top: -3px;
 }
 
-/* Places */
-.places-list {
-    margin-top: 32px;
+/* Thanh lọc việc */
+.jobs-toolbar {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
 }
 
-.places-item__img {
-    width: 100%;
-    display: block;
+.jobs-search {
+    flex: 1 1 260px;
+    font-size: 15px;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
 }
-.places-item__img:hover {
+.jobs-search:focus {
+    outline: 2px solid #009688;
+    outline-offset: 1px;
+}
+
+.jobs-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-btn {
+    font-size: 14px;
+    padding: 9px 14px;
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    cursor: pointer;
+}
+.filter-btn:hover {
+    background-color: #fff;
+    color: #000;
+}
+.filter-btn.is-active {
+    background-color: #009688;
+    border-color: #009688;
+    color: #fff;
+}
+.filter-btn:focus-visible,
+.roles-card .btn:focus-visible {
+    outline: 2px solid #009688;
+    outline-offset: 2px;
+}
+
+.jobs-open-only {
+    font-size: 14px;
+    color: #fff;
+    cursor: pointer;
+}
+.jobs-open-only input {
+    margin-right: 6px;
+}
+
+.jobs-count {
+    font-size: 14px;
+    margin-top: 24px;
+    color: #bbb;
+}
+
+/* Lưới thẻ việc */
+.roles-list {
+    margin-top: 8px;
+}
+
+.roles-item {
+    margin-top: 16px;
+    display: flex;               /* các thẻ cao bằng nhau */
+}
+
+.roles-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: #fff;
+    color: #000;
+}
+
+.roles-card.is-full {
+    background-color: #e9e9e9;
+}
+.roles-card.is-full .roles-card__name,
+.roles-card.is-full .roles-card__pay,
+.roles-card.is-full .roles-card__desc {
     opacity: 0.6;
 }
 
-.places-item__info {
-    font-size: 15px;
-    background-color: #fff;
-    padding: 16px;
-    display: block;
+.roles-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.places-item__name {
-    color: #000;
+.roles-card__top .shift-status {
+    margin-left: 0;
+}
+
+.roles-card__icon {
+    font-size: 26px;
+    color: #009688;
+}
+
+.roles-card__name {
+    font-size: 18px;
     font-weight: 500;
+    margin-top: 16px;
 }
 
-.places-item__date {
+.roles-card__meta {
+    font-size: 14px;
     color: #787878;
-    margin-top: 15px;
+    margin-top: 6px;
 }
 
-.places-item__description {
-    color: #000;
-    margin-top: 15px;
+.roles-card__pay {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 14px;
+}
+.roles-card__pay span {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: #757575;
+    margin-top: 2px;
+}
+
+.roles-card__desc {
+    font-size: 15px;
     line-height: 1.4;
+    margin-top: 14px;
+}
+
+.roles-card__perks {
+    list-style: none;
+    font-size: 14px;
+    margin-top: 14px;
+    flex-grow: 1;                /* đẩy nút xuống đáy thẻ */
+}
+.roles-card__perks li {
+    padding: 5px 0;
+    border-top: 1px solid #eee;
+}
+
+.roles-card .btn {
+    margin-top: 18px;
+    font-size: 14px;
+}
+.roles-card .btn[disabled],
+.roles-card .btn[disabled]:hover {
+    background-color: #ccc;
+    color: #757575;
+    cursor: not-allowed;
+}
+
+.jobs-empty {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 15px;
+    color: #bbb;
 }
 
 /* ----- Contact ----- */
@@ -383,6 +669,7 @@ html {
     right: 0;
     bottom: 0;
     left: 0;
+    z-index: 10;                 /* nằm trên header (z-index: 1) */
     background-color: rgba(0, 0, 0, 0.4);
     display: none;
     align-items: center;
@@ -398,6 +685,8 @@ html {
     background-color: #fff;
     width: 900px;
     max-width: calc(100% - 32px);
+    max-height: calc(100% - 32px);
+    overflow-y: auto;
     min-height: 200px;
     animation: modalFadeIn ease 0.4s;
 }
@@ -433,6 +722,11 @@ html {
     padding: 16px;
 }
 
+.modal-role {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
 .modal-label {
     display: block;
     font-size: 15px;
@@ -447,7 +741,7 @@ html {
     margin-bottom: 24px;
 }
 
-#buy-tickets {
+#quick-apply {
     background-color: #009688;
     color: #fff;
     font-size: 15px;
@@ -456,9 +750,22 @@ html {
     width: 100%;
     text-transform: uppercase;
 }
-#buy-tickets:hover {
+#quick-apply:hover {
     cursor: pointer;
     opacity: 0.9;
+}
+
+.apply-error {
+    color: #f44336;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.apply-success {
+    padding: 32px 16px;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: center;
 }
 
 .modal-footer {
@@ -479,4 +786,605 @@ html {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* Người dùng tắt hiệu ứng chuyển động thì không chạy animation */
+@media (prefers-reduced-motion: reduce) {
+    .modal-container {
+        animation: none;
+    }
+}
+
+/* =====================================================
+   CV Builder (cv.html)
+   ===================================================== */
+.cv-section {
+    color: #fff;
+    background-color: #000;
+    margin-top: 46px;            /* chừa chỗ cho header cố định */
+}
+
+#content .cv-section .content-section {
+    width: 1100px;
+}
+
+.cv-layout {
+    margin-top: 40px;
+}
+
+/* ----- Form ----- */
+.cv-form h3 {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-top: 32px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #444;
+}
+.cv-form h3:first-child {
+    margin-top: 0;
+}
+
+.cv-form label {
+    display: block;
+    font-size: 14px;
+    margin: 16px 0 6px;
+}
+
+.cv-form input,
+.cv-form textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    color: #000;
+}
+.cv-form textarea {
+    resize: vertical;
+}
+.cv-form input:focus,
+.cv-form textarea:focus {
+    outline: 2px solid #009688;
+    outline-offset: 1px;
+}
+
+.cv-field-note {
+    font-size: 13px;
+    color: #bbb;
+    margin-top: 6px;
+}
+
+.cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+}
+
+.cv-btn {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 12px 18px;
+    background-color: #009688;
+    color: #fff;
+    border: 1px solid #009688;
+    cursor: pointer;
+}
+.cv-btn:hover {
+    opacity: 0.9;
+}
+.cv-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+.cv-btn[hidden] {
+    display: none;
+}
+.cv-btn--ghost {
+    background-color: transparent;
+    border-color: #fff;
+}
+.cv-btn--ghost:hover {
+    background-color: #fff;
+    color: #000;
+    opacity: 1;
+}
+.cv-btn--small {
+    padding: 8px 12px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+.cv-btn--full {
+    width: 100%;
+    margin-top: 16px;
+    padding: 16px;
+    text-transform: uppercase;
+}
+
+.cv-status {
+    min-height: 20px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #4db6ac;
+}
+.cv-note {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #bbb;
+    line-height: 1.4;
+}
+
+/* ----- Preview: tờ giấy trắng trên nền đen ----- */
+.cv-sticky {
+    position: sticky;
+    top: 62px;
+}
+
+.cv-paper {
+    background-color: #fff;
+    color: #000;
+    padding: 32px;
+    min-height: 560px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Đầu CV: chữ bên trái, ảnh thẻ bên phải */
+.cv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+.cv-head__text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cv-photo {
+    flex: 0 0 96px;
+    width: 96px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;           /* cắt ảnh cho vừa khung 3:4 */
+    background-color: #f0f0f0;
+}
+.cv-photo--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+    border: 1px dashed #ccc;
+    background-color: #fafafa;
+}
+
+.cv-name {
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+.cv-role {
+    color: #009688;
+    font-size: 16px;
+    margin-top: 4px;
+}
+.cv-contact {
+    color: #787878;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* Chữ gợi ý khi chưa nhập */
+.cv-placeholder {
+    color: #bbb;
+}
+.cv-hint {
+    color: #aaa;
+    font-style: italic;
+}
+
+/* Tiêu đề mục xanh luôn hiện, ngay cả khi mục còn trống */
+.cv-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #009688;
+    margin-top: 24px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #ddd;
+}
+.cv-title + p,
+.cv-title + .cv-item {
+    margin-top: 10px;
+}
+
+.cv-item__head {
+    font-weight: 700;
+}
+.cv-item__meta {
+    color: #787878;
+    font-size: 13px;
+}
+.cv-points {
+    margin: 8px 0 0 18px;
+}
+
+.cv-chips span {
+    display: inline-block;
+    padding: 3px 10px;
+    margin: 0 6px 6px 0;
+    background-color: #f0f0f0;
+    font-size: 13px;
+}
+
+/* Màn hình nhỏ: bỏ sticky, tờ CV nằm dưới form */
+@media (max-width: 46.1875em) {
+    .cv-sticky {
+        position: static;
+        margin-top: 40px;
+    }
+    .cv-paper {
+        padding: 20px;
+        min-height: 0;
+    }
+    .cv-photo {
+        flex-basis: 80px;
+        width: 80px;
+    }
+}
+
+/* Khi in / lưu PDF: chỉ giữ tờ CV, bỏ chữ gợi ý và các mục còn trống */
+@media print {
+    #header,
+    #footer,
+    .content-section__heading,
+    .content-section__sub,
+    .cv-form-col,
+    .cv-btn,
+    .cv-placeholder,
+    .cv-photo--empty,
+    .cv-block.is-empty {
+        display: none !important;
+    }
+    .cv-section {
+        margin-top: 0;
+        background-color: #fff;
+    }
+    #content .cv-section .content-section {
+        padding: 0;
+        width: 100%;
+    }
+    .cv-layout {
+        margin: 0;
+    }
+    .cv-preview-col {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    .cv-sticky {
+        position: static;
+    }
+    .cv-paper {
+        padding: 0;
+        min-height: 0;
+    }
+}
+
+/* =====================================================
+   Quiz "Find My Role" (quiz.html)
+   Dùng lại .cv-btn / .cv-btn--ghost của phần CV cho nút bấm
+   ===================================================== */
+.quiz-section {
+    color: #fff;
+    background-color: #000;
+    margin-top: 46px;            /* chừa chỗ cho header cố định */
+}
+
+#content .quiz-section .content-section {
+    width: 760px;
+}
+
+.quiz-card {
+    margin-top: 40px;
+    padding: 32px;
+    background-color: #fff;
+    color: #000;
+}
+
+/* Thanh tiến độ */
+.quiz-progress {
+    height: 4px;
+    background-color: #ddd;
+}
+.quiz-progress__bar {
+    width: 0;
+    height: 100%;
+    background-color: #009688;
+    transition: width 0.3s;
+}
+
+.quiz-count {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #787878;
+}
+
+.quiz-question {
+    margin-top: 8px;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    outline: none;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.quiz-option {
+    width: 100%;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    text-align: left;
+    color: #000;
+    background-color: #fff;
+    border: 1px solid #000;
+    cursor: pointer;
+}
+.quiz-option:hover {
+    color: #fff;
+    background-color: #009688;
+    border-color: #009688;
+}
+.quiz-option:focus-visible,
+.quiz-back:focus-visible {
+    outline: 2px solid #009688;
+    outline-offset: 2px;
+}
+
+.quiz-back {
+    margin-top: 20px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 14px;
+    color: #787878;
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Kết quả */
+.quiz-label {
+    margin-top: 28px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #009688;
+}
+#quiz-result > .quiz-label:first-child {
+    margin-top: 0;
+}
+
+.quiz-traits {
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 500;
+}
+.quiz-traits-text {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #787878;
+}
+
+.quiz-top {
+    margin-top: 8px;
+    padding-top: 4px;
+    border-top: 1px solid #ddd;
+}
+.quiz-top__icon {
+    display: block;
+    margin-top: 16px;
+    font-size: 32px;
+    color: #009688;
+}
+.quiz-top__name {
+    margin-top: 10px;
+    font-size: 26px;
+    font-weight: 500;
+}
+.quiz-top__meta {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #787878;
+}
+.quiz-top__pay {
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 700;
+}
+.quiz-top__pay span {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #757575;
+}
+.quiz-top__why {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.quiz-others {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+.quiz-other {
+    padding: 14px;
+    border: 1px solid #ddd;
+}
+.quiz-other i {
+    font-size: 20px;
+    color: #009688;
+}
+.quiz-other__name {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 700;
+}
+.quiz-other__meta {
+    margin-top: 2px;
+    font-size: 13px;
+    color: #787878;
+}
+
+.quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+}
+.quiz-actions .cv-btn {
+    display: inline-block;
+    text-decoration: none;
+}
+/* nút viền trắng của phần CV nằm trên nền đen; ở đây nền trắng nên đổi màu chữ */
+.quiz-ghost {
+    color: #000;
+    border-color: #000;
+}
+.quiz-ghost:hover {
+    color: #fff;
+    background-color: #000;
+}
+
+.quiz-note {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #787878;
+}
+
+@media (max-width: 46.1875em) {
+    .quiz-card {
+        padding: 20px;
+    }
+    .quiz-question {
+        font-size: 19px;
+    }
+    .quiz-others {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quiz-progress__bar {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   Post a Job (post-job.html)
+   Dùng lại .cv-form, .cv-btn, .cv-status, .cv-note của phần CV
+   ===================================================== */
+.post-section {
+    color: #fff;
+    background-color: #000;
+    margin-top: 46px;            /* chừa chỗ cho header cố định */
+}
+
+#content .post-section .content-section {
+    width: 680px;
+}
+
+.post-form-wrap {
+    margin-top: 40px;
+}
+
+.cv-form select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    color: #000;
+}
+.cv-form select:focus {
+    outline: 2px solid #009688;
+    outline-offset: 1px;
+}
+
+/* Ô tick: ghi đè kiểu input rộng 100% của .cv-form */
+.cv-form .post-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 12px 0 0;
+    font-size: 15px;
+    cursor: pointer;
+}
+.cv-form .post-check input {
+    flex: 0 0 auto;
+    width: auto;
+    margin-top: 3px;
+    padding: 0;
+    accent-color: #009688;
+}
+.cv-form .post-check--confirm {
+    margin-top: 28px;
+}
+
+.post-counter {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #bbb;
+    text-align: right;
+}
+
+.cv-status.post-status--error {
+    color: #ff8a80;
+}
+
+/* Bài đã đăng */
+.post-mine {
+    margin-top: 40px;
+}
+.post-mine h3 {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #444;
+}
+.post-list {
+    list-style: none;
+}
+.post-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #333;
+    font-size: 15px;
+}
+.post-list small {
+    color: #bbb;
+}
+.post-list .cv-btn--small {
+    margin-top: 0;
+    flex: 0 0 auto;
 }

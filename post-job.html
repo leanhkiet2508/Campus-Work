@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Employers: post a fair, clear part-time role for students in under a minute.">
+    <link rel="icon" href="./assets/img/avt.jpg" type="image/x-icon"/>
+    <title>Post a Job | Campus Work</title>
+    <link rel="stylesheet" href="./assets/css/grid.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
+    <link rel="stylesheet" href="./assets/fonts/themify-icons.css">
+</head>
+<body>
+    <div id="main">
+        <!-- Begin: Nav (giống index.html, chỉ đổi link để quay về trang chủ) -->
+        <div id="header">
+            <ul id="nav">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./index.html#about">SDG 8</a></li>
+                <li><a href="./index.html#opportunities">Jobs</a></li>
+                <li><a href="./index.html#contact">Contact</a></li>
+                <li>
+                    <a href="#">
+                        More
+                        <i class="nav-arrow-down ti-angle-down"></i>
+                    </a>
+                    <ul class="subnav">
+                        <li><a href="./quiz.html">Find My Role</a></li>
+                        <li><a href="./cv.html">CV Builder</a></li>
+                        <li><a href="./post-job.html">Post a Job</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="search-btn" role="button" tabindex="0" aria-label="Search jobs" aria-expanded="false">
+                <i class="search-icon ti-search hide-on-mobile"></i>
+            </div>
+            <div id="mobile-menu" class="mobile-menu-btn">
+                <i class="menu-icon ti-menu"></i>
+            </div>
+        </div>
+        <!-- Begin: Search bar -->
+        <div id="search-bar" class="search-bar" hidden>
+            <form id="search-form" role="search">
+                <input type="search" id="search-input" placeholder="Search jobs, e.g. cafe, tutoring, remote" aria-label="Search jobs" autocomplete="off">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <!-- End: Search bar -->
+        <!-- End: Nav -->
+
+        <div id="content">
+            <div class="post-section">
+                <div class="content-section">
+                    <h2 class="content-section__heading">POST A JOB</h2>
+                    <p class="content-section__sub">Fill in the basics and your role appears on the homepage</p>
+
+                    <div class="post-form-wrap">
+                        <form id="post-form" class="cv-form" novalidate>
+                            <div class="row">
+                                <div class="col l-6 m-6 c-12">
+                                    <label for="post-title">Job title</label>
+                                    <input id="post-title" type="text" maxlength="50" placeholder="e.g. Weekend barista">
+                                </div>
+                                <div class="col l-6 m-6 c-12">
+                                    <label for="post-company">Business name</label>
+                                    <input id="post-company" type="text" maxlength="50" placeholder="e.g. Campus Cafe">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col l-6 m-6 c-12">
+                                    <label for="post-shift">Main shift</label>
+                                    <select id="post-shift">
+                                        <option value="">Choose a shift</option>
+                                        <option value="morning">Mornings</option>
+                                        <option value="evening">Evenings</option>
+                                        <option value="weekend">Weekends</option>
+                                        <option value="flexible">Flexible</option>
+                                    </select>
+                                </div>
+                                <div class="col l-6 m-6 c-12">
+                                    <label for="post-mode">Where</label>
+                                    <select id="post-mode">
+                                        <option value="On-site">On-site</option>
+                                        <option value="Remote">Remote</option>
+                                        <option value="Hybrid">Hybrid</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col l-6 m-6 c-12">
+                                    <label for="post-pay">Pay per hour ($)</label>
+                                    <input id="post-pay" type="number" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 12">
+                                </div>
+                                <div class="col l-6 m-6 c-12">
+                                    <label for="post-hours">Max hours per week</label>
+                                    <input id="post-hours" type="number" min="1" max="20" step="1" inputmode="numeric" placeholder="e.g. 10">
+                                </div>
+                            </div>
+                            <p class="cv-field-note">Student roles are capped at 20 hours a week so classes come first.</p>
+
+                            <label for="post-desc">What the work involves</label>
+                            <textarea id="post-desc" rows="3" maxlength="160" placeholder="2-3 sentences: what students will do and what to expect"></textarea>
+                            <p class="post-counter" id="post-counter">0 / 160</p>
+
+                            <label class="post-check"><input type="checkbox" class="post-commit" data-label="Paid on time"> Pay is clear and paid on time</label>
+                            <label class="post-check"><input type="checkbox" class="post-commit" data-label="Breaks guaranteed"> Breaks are guaranteed</label>
+                            <label class="post-check"><input type="checkbox" class="post-commit" data-label="Exam-week shift swaps"> Shifts can be swapped in exam weeks</label>
+                            <label class="post-check"><input type="checkbox" class="post-commit" data-label="Written agreement"> A written agreement is provided</label>
+
+                            <label class="post-check post-check--confirm"><input type="checkbox" id="post-confirm"> I confirm these details are accurate</label>
+
+                            <div class="cv-actions">
+                                <button type="submit" class="cv-btn" id="post-submit">Post job <i class="ti-check"></i></button>
+                                <button type="button" class="cv-btn cv-btn--ghost" id="post-clear">Clear</button>
+                            </div>
+                            <p id="post-status" class="cv-status" role="status" aria-live="polite"></p>
+                            <p class="cv-note">Demo: listings are saved only in this browser and show up on the homepage here. Nothing is sent to a server.</p>
+                        </form>
+
+                        <!-- Danh sách bài đã đăng, có nút xóa -->
+                        <div class="post-mine" id="post-mine" hidden>
+                            <h3>Your listings</h3>
+                            <ul class="post-list" id="post-list"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="footer">
+            <div class="socials">
+                <a href="#" aria-label="Facebook"><i class="ti-facebook"></i></a>
+                <a href="#" aria-label="Instagram"><i class="ti-instagram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="ti-youtube"></i></a>
+            </div>
+            <p class="copyright">StudentFairWork — Aligned with <a href="./index.html#about">UN SDG 8</a></p>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================
+           1. MENU MOBILE (giống index.html)
+           ===================================================== */
+        var header = document.getElementById('header');
+        var mobileMenu = document.getElementById('mobile-menu');
+        var headerHeight = header.clientHeight;
+
+        mobileMenu.onclick = function () {
+            var isClosed = header.clientHeight === headerHeight;
+            header.style.height = isClosed ? 'auto' : null;
+        };
+
+        document.querySelectorAll('#nav li a').forEach(function (link) {
+            link.onclick = function (event) {
+                var isParentMenu = this.nextElementSibling && this.nextElementSibling.classList.contains('subnav');
+                if (isParentMenu) {
+                    event.preventDefault();
+                } else {
+                    header.style.height = null;
+                }
+            };
+        });
+
+        /* =====================================================
+           2. ĐĂNG BÀI TUYỂN DỤNG
+           Bài đăng lưu trong localStorage; index.html đọc lại
+           cùng khóa này để hiện trong danh sách việc.
+           ===================================================== */
+        const STORAGE_KEY = 'campuswork-posted-jobs';
+        const MAX_HOURS   = 20;
+
+        const form      = document.getElementById('post-form');
+        const statusEl  = document.getElementById('post-status');
+        const counterEl = document.getElementById('post-counter');
+        const mineEl    = document.getElementById('post-mine');
+        const listEl    = document.getElementById('post-list');
+        const commitEls = document.querySelectorAll('.post-commit');
+
+        let redirectTimer;
+
+        function el(id) {
+            return document.getElementById('post-' + id);
+        }
+
+        // Chống chèn HTML: mọi chữ người dùng gõ đều được escape trước khi vẽ
+        function esc(text) {
+            return String(text).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function num(value) {
+            const n = Number(value);
+            return isFinite(n) && n > 0 ? n : 0;
+        }
+
+        function readForm() {
+            const commits = [];
+            commitEls.forEach(function (c) { if (c.checked) commits.push(c.dataset.label); });
+
+            return {
+                title:   el('title').value.trim(),
+                company: el('company').value.trim(),
+                shift:   el('shift').value,
+                mode:    el('mode').value,
+                pay:     num(el('pay').value),
+                hours:   num(el('hours').value),
+                desc:    el('desc').value.trim(),
+                commits: commits,
+                confirm: el('confirm').checked
+            };
+        }
+
+        /* ----- Kiểm tra dữ liệu: trả về lỗi đầu tiên (hoặc null) ----- */
+        function validate(d) {
+            if (d.title.length < 3)   return { field: 'title',   message: 'Enter a job title (at least 3 characters).' };
+            if (d.company.length < 2) return { field: 'company', message: 'Enter your business name.' };
+            if (!d.shift)             return { field: 'shift',   message: 'Choose the main shift for this role.' };
+            if (!d.pay)               return { field: 'pay',     message: 'Enter the hourly pay. Students need to see it up front.' };
+            if (!d.hours)             return { field: 'hours',   message: 'Enter the maximum hours per week.' };
+            if (d.hours > MAX_HOURS)  return { field: 'hours',   message: 'Student roles are limited to ' + MAX_HOURS + ' hours a week so classes come first.' };
+            if (d.desc.length < 20)   return { field: 'desc',    message: 'Describe the work in at least 20 characters.' };
+            if (!d.confirm)           return { field: 'confirm', message: 'Please confirm the details are accurate.' };
+            return null;
+        }
+
+        function showStatus(message, type) {
+            statusEl.textContent = message;
+            statusEl.className = 'cv-status' + (type === 'error' ? ' post-status--error' : '');
+        }
+
+        /* ----- Lưu / đọc (localStorage có thể bị chặn nên luôn dùng try/catch) ----- */
+        function loadJobs() {
+            try {
+                const list = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                return Array.isArray(list) ? list : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function saveJobs(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function renderMine() {
+            const jobs = loadJobs();
+            mineEl.hidden = jobs.length === 0;
+            listEl.innerHTML = jobs.slice().reverse().map(function (job) {
+                return '<li><span><strong>' + esc(job.title) + '</strong><br>' +
+                       '<small>' + esc(job.company || '') + '</small></span>' +
+                       '<button type="button" class="cv-btn cv-btn--ghost cv-btn--small" data-id="' + esc(job.id) + '">Remove</button></li>';
+            }).join('');
+        }
+
+        /* ----- Đăng bài ----- */
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            clearTimeout(redirectTimer);
+
+            const d = readForm();
+            const error = validate(d);
+
+            if (error) {
+                showStatus(error.message, 'error');
+                el(error.field).focus();
+                return;
+            }
+
+            const job = {
+                id: Date.now(),
+                title: d.title,
+                company: d.company,
+                icon: 'ti-briefcase',
+                shift: d.shift,
+                mode: d.mode,
+                pay: '$' + d.pay + '/hr',
+                hours: 'Up to ' + d.hours + ' hrs/week',
+                status: 'open',
+                desc: d.desc,
+                perks: d.commits
+            };
+
+            const jobs = loadJobs();
+            jobs.push(job);
+
+            if (!saveJobs(jobs)) {
+                showStatus('Could not save in this browser, so the listing was not posted.', 'error');
+                return;
+            }
+
+            form.reset();
+            counterEl.textContent = '0 / 160';
+            renderMine();
+            showStatus('Posted! Taking you to the homepage...', 'ok');
+
+            // Chuyển về trang chủ để thấy việc vừa đăng nằm đầu danh sách
+            redirectTimer = setTimeout(function () {
+                window.location.href = './index.html#opportunities';
+            }, 1200);
+        });
+
+        /* ----- Xóa bài đã đăng ----- */
+        listEl.addEventListener('click', function (e) {
+            const btn = e.target.closest('button[data-id]');
+            if (!btn) return;
+            const id = Number(btn.dataset.id);
+            saveJobs(loadJobs().filter(function (j) { return j.id !== id; }));
+            renderMine();
+            showStatus('Listing removed.', 'ok');
+        });
+
+        document.getElementById('post-clear').addEventListener('click', function () {
+            clearTimeout(redirectTimer);
+            form.reset();
+            counterEl.textContent = '0 / 160';
+            showStatus('', 'ok');
+        });
+
+        form.addEventListener('input', function () {
+            counterEl.textContent = el('desc').value.length + ' / 160';
+            if (statusEl.textContent) showStatus('', 'ok');
+        });
+
+        renderMine();
+    </script>
+<!-- Begin: Header search -->
+<script>
+        /* =====================================================
+           Nút tìm kiếm trên header (dùng chung cho mọi trang)
+           - Bấm biểu tượng kính lúp: mở / đóng ô tìm kiếm
+           - Gõ từ khóa rồi Enter:
+               + ở trang chủ: lọc danh sách jobs rồi cuộn tới đó
+               + ở trang khác: chuyển về trang chủ kèm từ khóa
+           ===================================================== */
+        (function () {
+            var btn   = document.querySelector('#header .search-btn');
+            var bar   = document.getElementById('search-bar');
+            var form  = document.getElementById('search-form');
+            var input = document.getElementById('search-input');
+
+            if (!btn || !bar || !form || !input) return;
+
+            function openBar() {
+                bar.hidden = false;
+                btn.setAttribute('aria-expanded', 'true');
+                input.focus();
+                input.select();
+            }
+
+            function closeBar() {
+                bar.hidden = true;
+                btn.setAttribute('aria-expanded', 'false');
+            }
+
+            function toggleBar() {
+                if (bar.hidden) { openBar(); } else { closeBar(); }
+            }
+
+            btn.addEventListener('click', toggleBar);
+
+            // Dùng được bằng bàn phím (Enter hoặc Space)
+            btn.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleBar();
+                }
+            });
+
+            // Esc để đóng
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !bar.hidden) {
+                    closeBar();
+                    btn.focus();
+                }
+            });
+
+            // Bấm ra ngoài thì đóng
+            document.addEventListener('click', function (e) {
+                if (!bar.hidden && !bar.contains(e.target) && !btn.contains(e.target)) {
+                    closeBar();
+                }
+            });
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var keyword = input.value.trim();
+
+                // Trang chủ định nghĩa window.applyJobSearch; các trang khác thì không có
+                if (typeof window.applyJobSearch === 'function') {
+                    window.applyJobSearch(keyword);
+                    closeBar();
+                } else {
+                    window.location.href = './index.html?q=' + encodeURIComponent(keyword) + '#opportunities';
+                }
+            });
+        })();
+</script>
+<!-- End: Header search -->
+</body>
+</html>
