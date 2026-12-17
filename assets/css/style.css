@@ -10,13 +10,6 @@ html {
     scroll-behavior: smooth;
 }
 
-/* 
-1. Vị trí
-2. Kích thước (width, height)
-3. Màu sắc
-4. Kiểu dáng (kiểu chữ, ...)
-*/
-
 /* ~~~~~ Common ~~~~~ */
 .btn {
     text-decoration: none;
@@ -153,7 +146,7 @@ html {
     top: 46px;
     left: 0;
     right: 0;
-    z-index: 5;                  /* cao hơn header và banner */
+    z-index: 5;                 
     padding: 12px 16px;
     background-color: #111;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
@@ -495,7 +488,7 @@ html {
 
 .roles-item {
     margin-top: 16px;
-    display: flex;               /* các thẻ cao bằng nhau */
+    display: flex;              
 }
 
 .roles-card {
@@ -566,7 +559,7 @@ html {
     list-style: none;
     font-size: 14px;
     margin-top: 14px;
-    flex-grow: 1;                /* đẩy nút xuống đáy thẻ */
+    flex-grow: 1;               
 }
 .roles-card__perks li {
     padding: 5px 0;
@@ -669,7 +662,7 @@ html {
     right: 0;
     bottom: 0;
     left: 0;
-    z-index: 10;                 /* nằm trên header (z-index: 1) */
+    z-index: 10;               
     background-color: rgba(0, 0, 0, 0.4);
     display: none;
     align-items: center;
@@ -801,7 +794,7 @@ html {
 .cv-section {
     color: #fff;
     background-color: #000;
-    margin-top: 46px;            /* chừa chỗ cho header cố định */
+    margin-top: 46px;           
 }
 
 #content .cv-section .content-section {
@@ -987,7 +980,6 @@ html {
     font-style: italic;
 }
 
-/* Tiêu đề mục xanh luôn hiện, ngay cả khi mục còn trống */
 .cv-title {
     font-size: 13px;
     font-weight: 500;
@@ -1082,7 +1074,7 @@ html {
 .quiz-section {
     color: #fff;
     background-color: #000;
-    margin-top: 46px;            /* chừa chỗ cho header cố định */
+    margin-top: 46px;           
 }
 
 #content .quiz-section .content-section {
@@ -1387,4 +1379,158 @@ html {
 .post-list .cv-btn--small {
     margin-top: 0;
     flex: 0 0 auto;
+}
+
+
+/* =====================================================
+   Hoàn thiện trang chủ (bản final)
+   ===================================================== */
+
+/* Biểu tượng thay cho ảnh ở phần SDG 8 */
+#content .member-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    margin-top: 15px;
+    font-size: 36px;
+    color: #fff;
+    background-color: #009688;
+    border-radius: 50%;
+}
+
+/* Nút kêu gọi trên banner */
+.slider-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+.slider-cta .cv-btn {
+    display: inline-block;
+    text-decoration: none;
+    text-shadow: none;
+}
+
+/* Mục Tools */
+.tools-section {
+    background-color: #f4f4f4;
+}
+#content .tools-section .content-section {
+    width: 1100px;
+    padding-bottom: 80px;
+}
+.tools-list {
+    margin-top: 40px;
+}
+.tools-item {
+    display: flex;
+    margin-top: 16px;
+}
+.tools-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 24px;
+    color: #000;
+    text-decoration: none;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    transition: border-color 0.2s, transform 0.2s;
+}
+.tools-card:hover,
+.tools-card:focus-visible {
+    border-color: #009688;
+    transform: translateY(-2px);
+}
+.tools-card:focus-visible {
+    outline: 2px solid #009688;
+    outline-offset: 2px;
+}
+.tools-card i {
+    font-size: 28px;
+    color: #009688;
+}
+.tools-card h3 {
+    margin-top: 14px;
+    font-size: 18px;
+    font-weight: 500;
+}
+.tools-card p {
+    flex-grow: 1;
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+.tools-card span {
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #009688;
+}
+
+/* Thông báo form liên hệ */
+.contact-status {
+    clear: both;
+    padding-top: 12px;
+    font-size: 14px;
+    color: #00796b;
+}
+
+/* Nút lên đầu trang */
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+    color: #fff;
+    background-color: #009688;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+.back-to-top:hover {
+    opacity: 0.9;
+}
+.back-to-top:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+}
+
+/* Liên kết ở footer */
+#footer .footer-links {
+    margin-top: 20px;
+    font-size: 14px;
+}
+#footer .footer-links a {
+    display: inline-block;
+    margin: 0 10px;
+    color: rgba(0, 0, 0, 0.6);
+    text-decoration: none;
+}
+#footer .footer-links a:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+@media (max-width: 46.1875em) {
+    .slider-cta {
+        display: none;            
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tools-card {
+        transition: none;
+    }
+    .tools-card:hover,
+    .tools-card:focus-visible {
+        transform: none;
+    }
 }

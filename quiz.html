@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Answer 6 quick questions about your personality and find the student part-time role that fits you.">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Find My Role | Campus Work">
+    <meta property="og:description" content="Answer 6 quick questions about your personality and find the student part-time role that fits you.">
     <link rel="icon" href="./assets/img/avt.jpg" type="image/x-icon"/>
     <title>Find My Role | Campus Work</title>
     <link rel="stylesheet" href="./assets/css/grid.css">
@@ -40,7 +44,7 @@
             </div>
         </div>
         <!-- Begin: Search bar -->
-        <div id="search-bar" class="search-bar" hidden>
+        <div id="search-bar" class="search-bar">
             <form id="search-form" role="search">
                 <input type="search" id="search-input" placeholder="Search jobs, e.g. cafe, tutoring, remote" aria-label="Search jobs" autocomplete="off">
                 <button type="submit">Search</button>
@@ -78,6 +82,7 @@
                 <a href="#" aria-label="Instagram"><i class="ti-instagram"></i></a>
                 <a href="#" aria-label="YouTube"><i class="ti-youtube"></i></a>
             </div>
+            <p class="footer-links"><a href="./index.html">Home</a><a href="./quiz.html">Find My Role</a><a href="./cv.html">CV Builder</a><a href="./post-job.html">Post a Job</a></p>
             <p class="copyright">StudentFairWork — Aligned with <a href="./index.html#about">UN SDG 8</a></p>
         </div>
     </div>
@@ -179,6 +184,44 @@
 
         const SHIFT_LABEL = { morning: 'Mornings', evening: 'Evenings', weekend: 'Weekends', flexible: 'Flexible' };
 
+        /* Bài đăng từ trang post-job.html (lưu trong localStorage của trình duyệt).
+           Chỉ lấy bài có chọn nét tính cách; dữ liệu được làm sạch trước khi dùng. */
+        function esc(text) {
+            return String(text).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function has(obj, key) {
+            return Object.prototype.hasOwnProperty.call(obj, key);
+        }
+
+        function loadPostedJobs() {
+            let list;
+            try {
+                list = JSON.parse(localStorage.getItem('campuswork-posted-jobs'));
+            } catch (err) {
+                return [];
+            }
+            if (!Array.isArray(list)) return [];
+
+            return list.filter(function (j) {
+                return j && typeof j.title === 'string' && has(SHIFT_LABEL, j.shift) && has(TRAITS, j.trait);
+            }).map(function (j) {
+                return {
+                    title: esc(j.title),
+                    icon: /^ti-[a-z-]+$/.test(j.icon) ? j.icon : 'ti-briefcase',
+                    traits: [j.trait, j.trait],          // một nét, tính hai lần để cân điểm với việc có 2 nét
+                    shift: j.shift,
+                    mode: esc(j.mode || 'On-site'),
+                    pay: esc(j.pay || ''),
+                    hours: esc(j.hours || '')
+                };
+            });
+        }
+
+        JOBS.push.apply(JOBS, loadPostedJobs());
+
         /* =====================================================
            3. TRẠNG THÁI + VẼ CÂU HỎI
            ===================================================== */
@@ -246,7 +289,7 @@
             });
 
             const ranked = JOBS.map(function (job) {
-                let score = traitScore[job.traits[0]] + traitScore[job.traits[1]];
+                let score = job.traits.reduce(function (sum, t) { return sum + traitScore[t]; }, 0);
                 if (job.shift === shiftChoice) score += 1;      // cộng điểm nếu đúng ca bạn thích
                 return { job: job, score: score };
             }).sort(function (a, b) { return b.score - a.score; });
@@ -284,8 +327,8 @@
             html += '<h3 class="quiz-top__name">' + best.title + '</h3>';
             html += '<p class="quiz-top__meta">' + SHIFT_LABEL[best.shift] + ' · ' + best.mode + '</p>';
             html += '<p class="quiz-top__pay">' + best.pay + ' <span>' + best.hours + '</span></p>';
-            html += '<p class="quiz-top__why">This role suits people who are ' +
-                    traitName(best.traits[0]) + ' and ' + traitName(best.traits[1]) + '.</p>';
+            const whyTraits = Array.from(new Set(best.traits)).map(traitName).join(' and ');
+            html += '<p class="quiz-top__why">This role suits people who are ' + whyTraits + '.</p>';
             html += '</div>';
 
             html += '<p class="quiz-label">Also worth a look</p>';
@@ -324,13 +367,11 @@
     </script>
 <!-- Begin: Header search -->
 <script>
-        /* =====================================================
-           Nút tìm kiếm trên header (dùng chung cho mọi trang)
-           - Bấm biểu tượng kính lúp: mở / đóng ô tìm kiếm
+        /* Nút tìm kiếm trên header (có ở mọi trang).
+           - Bấm kính lúp: mở / đóng ô tìm kiếm
            - Gõ từ khóa rồi Enter:
-               + ở trang chủ: lọc danh sách jobs rồi cuộn tới đó
-               + ở trang khác: chuyển về trang chủ kèm từ khóa
-           ===================================================== */
+               + trang chủ: lọc danh sách jobs rồi cuộn tới đó
+               + trang khác: chuyển về trang chủ kèm từ khóa */
         (function () {
             var btn   = document.querySelector('#header .search-btn');
             var bar   = document.getElementById('search-bar');
@@ -339,25 +380,28 @@
 
             if (!btn || !bar || !form || !input) return;
 
+            function isOpen() {
+                return bar.classList.contains('is-open');
+            }
+
             function openBar() {
-                bar.hidden = false;
+                bar.classList.add('is-open');
                 btn.setAttribute('aria-expanded', 'true');
-                input.focus();
-                input.select();
+                setTimeout(function () { input.focus(); }, 0);
             }
 
             function closeBar() {
-                bar.hidden = true;
+                bar.classList.remove('is-open');
                 btn.setAttribute('aria-expanded', 'false');
             }
 
             function toggleBar() {
-                if (bar.hidden) { openBar(); } else { closeBar(); }
+                if (isOpen()) { closeBar(); } else { openBar(); }
             }
 
             btn.addEventListener('click', toggleBar);
 
-            // Dùng được bằng bàn phím (Enter hoặc Space)
+            // Dùng được bằng bàn phím (Enter hoặc Space) khi đang chọn nút kính lúp
             btn.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
@@ -367,7 +411,7 @@
 
             // Esc để đóng
             document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && !bar.hidden) {
+                if (e.key === 'Escape' && isOpen()) {
                     closeBar();
                     btn.focus();
                 }
@@ -375,7 +419,7 @@
 
             // Bấm ra ngoài thì đóng
             document.addEventListener('click', function (e) {
-                if (!bar.hidden && !bar.contains(e.target) && !btn.contains(e.target)) {
+                if (isOpen() && !bar.contains(e.target) && !btn.contains(e.target)) {
                     closeBar();
                 }
             });

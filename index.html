@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Student-friendly part-time roles with clear pay, study-first shifts and honest reviews.">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Campus Work">
+    <meta property="og:description" content="Student-friendly part-time roles with clear pay, study-first shifts and honest reviews.">
     <link rel="icon" href="./assets/img/avt.jpg" type="image/x-icon"/>
     <title>Campus Work</title>
     <link rel="stylesheet" href="./assets/css/grid.css">
@@ -63,6 +67,10 @@
             <div class="text-content">
                 <h2 class="text-heding">Taiwan</h2>
                 <div class="text-description">The opportunities for students in Taiwan</div>
+                <div class="slider-cta">
+                    <a class="cv-btn" href="./quiz.html">Find my role</a>
+                    <a class="cv-btn cv-btn--ghost" href="#opportunities">Browse jobs</a>
+                </div>
             </div>
 
             <div class="slider-dots" id="slider-dots">
@@ -82,15 +90,15 @@
                 <div class="row member-list">
                     <div class="col l-4 m-4 c-12 member-item">
                         <p class="member-name">Clear Pay & Hours</p>
-                        <img src="" alt="Clear Pay & Hours" class="member-img">
+                        <i class="member-icon ti-money" aria-hidden="true"></i>
                     </div>
                     <div class="col l-4 m-4 c-12 member-item">
                         <p class="member-name">Study-First Shifts</p>
-                        <img src="" alt="Study-First Shifts" class="member-img">
+                        <i class="member-icon ti-timer" aria-hidden="true"></i>
                     </div>
                     <div class="col l-4 m-4 c-12 member-item">
                         <p class="member-name">Real Student Reviews</p>
-                        <img src="" alt="Real Student Reviews" class="member-img">
+                        <i class="member-icon ti-comments" aria-hidden="true"></i>
                     </div>
                     <div class="clear"></div>
                 </div>
@@ -139,6 +147,41 @@
             </div>
             <!-- End: Opportunities section -->
 
+            <!-- Begin: Tools section -->
+            <div id="tools" class="tools-section">
+                <div class="content-section">
+                    <h2 class="content-section__heading">TOOLS FOR STUDENTS</h2>
+                    <p class="content-section__sub">From finding a role to getting hired</p>
+
+                    <div class="row tools-list">
+                        <div class="col l-4 m-4 c-12 tools-item">
+                            <a class="tools-card" href="./quiz.html">
+                                <i class="ti-target" aria-hidden="true"></i>
+                                <h3>Find My Role</h3>
+                                <p>Answer 6 quick questions about your personality and get roles that fit you.</p>
+                                <span>Take the quiz &rsaquo;</span>
+                            </a>
+                        </div>
+                        <div class="col l-4 m-4 c-12 tools-item">
+                            <a class="tools-card" href="./cv.html">
+                                <i class="ti-write" aria-hidden="true"></i>
+                                <h3>CV Builder</h3>
+                                <p>Fill in a simple form, add your ID photo and print or save a clean CV.</p>
+                                <span>Build my CV &rsaquo;</span>
+                            </a>
+                        </div>
+                        <div class="col l-4 m-4 c-12 tools-item">
+                            <a class="tools-card" href="./post-job.html">
+                                <i class="ti-briefcase" aria-hidden="true"></i>
+                                <h3>Post a Job</h3>
+                                <p>Employers: list a fair, clear role for students and show it on this page.</p>
+                                <span>Post a role &rsaquo;</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End: Tools section -->
             <!-- Begin: Contact -->
             <div id="contact" class="content-section">
                 <h2 class="content-section__heading">CONTACT</h2>
@@ -153,7 +196,7 @@
                         </div>
 
                         <div class="col l-6 m-6 c-12 contact-form">
-                            <form action="">
+                            <form id="contact-form">
                                 <div class="row">
                                     <div class="col l-6 m-6 c-12">
                                         <input type="text" name="name" placeholder="Name" required id="contact-name" class="form-control">
@@ -168,6 +211,7 @@
                                     </div>
                                 </div>
                                 <input class="btn mobile-btn pull-right mt16" type="submit" value="SEND">
+                                <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
                             </form>
                         </div>
                     </div>
@@ -191,9 +235,12 @@
                 <a href="#" aria-label="Twitter"><i class="ti-twitter"></i></a>
                 <a href="#" aria-label="SoundCloud"><i class="ti-soundcloud"></i></a>
             </div>
+            <p class="footer-links"><a href="./index.html">Home</a><a href="./quiz.html">Find My Role</a><a href="./cv.html">CV Builder</a><a href="./post-job.html">Post a Job</a></p>
             <p class="copyright">StudentFairWork — Aligned with <a href="#about">UN SDG 8</a></p>
         </div>
     </div>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden><i class="ti-angle-up"></i></button>
 
     <!-- Begin: Open/Close Menu -->
     <script>
@@ -598,6 +645,37 @@
         });
     </script>
     <!-- End: Jobs script -->
+<!-- Begin: Contact form + back to top -->
+<script>
+        (function () {
+            /* Form liên hệ (bản demo: không gửi dữ liệu đi đâu) */
+            var contactForm   = document.getElementById('contact-form');
+            var contactStatus = document.getElementById('contact-status');
+
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var name = document.getElementById('contact-name').value.trim();
+                contactStatus.textContent = 'Thanks' + (name ? ', ' + name : '') +
+                    '! This is a demo form, so your message was not sent to a server.';
+                contactForm.reset();
+            });
+
+            /* Nút lên đầu trang: chỉ hiện khi đã cuộn xuống */
+            var topBtn = document.getElementById('back-to-top');
+
+            function toggleTopBtn() {
+                topBtn.hidden = window.scrollY < 400;
+            }
+            window.addEventListener('scroll', toggleTopBtn);
+            toggleTopBtn();
+
+            topBtn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+</script>
+<!-- End: Contact form + back to top -->
+
 <!-- Begin: Header search -->
 <script>
         /* Nút tìm kiếm trên header (có ở mọi trang).
